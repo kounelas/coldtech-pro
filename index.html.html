@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ColdTech Pro">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1a1f2e">
+<link rel="manifest" href="manifest.json">
+<!-- iOS splash / icon hints -->
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ColdTech Pro</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1f2e; --ink2:#252c3d; --ink3:#2f3849;
+  --rule:#323d52; --rule2:#3d4b62;
+  --fg:#dde6f0; --fg2:#8fa4bc; --fg3:#4e6278;
+  --cold:#3eb8e0; --cold2:#1d6f8a;
+  --go:#3ecf8e; --warn:#e8a84a; --red:#e05252;
+  --mono:'DM Mono',monospace; --sans:'Sora',sans-serif;
+  --r:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--ink);color:var(--fg);max-width:430px;margin:0 auto;min-height:100vh;-webkit-font-smoothing:antialiased}
+
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:100;background:var(--ink2);border-bottom:1px solid var(--rule);padding:0 14px}
+.hdr-top{display:flex;align-items:center;gap:10px;height:52px}
+.logo-svg{width:26px;height:26px;flex-shrink:0}
+.logo-name{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--cold);letter-spacing:.04em;line-height:1.1}
+.logo-sub{font-size:9px;font-weight:300;color:var(--fg3);letter-spacing:.1em;text-transform:uppercase}
+.hdr-badge{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--fg3);border:1px solid var(--rule);border-radius:4px;padding:3px 8px}
+.search-bar{padding-bottom:10px;position:relative}
+.search-bar i{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:15px;color:var(--fg3);pointer-events:none}
+.search-bar input{width:100%;background:var(--ink3);border:1px solid var(--rule);border-radius:var(--r);padding:8px 10px 8px 32px;font-size:13px;font-family:var(--sans);color:var(--fg);outline:none}
+.search-bar input:focus{border-color:var(--cold2)}
+.search-bar input::placeholder{color:var(--fg3)}
+
+/* NAV */
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:0 auto;background:var(--ink2);border-top:1px solid var(--rule);display:flex;z-index:100}
+.nb{flex:1;background:none;border:none;padding:9px 4px 7px;color:var(--fg3);font-family:var(--sans);font-size:9px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;-webkit-tap-highlight-color:transparent}
+.nb i{font-size:19px}
+.nb.on{color:var(--cold)}
+
+/* PAGES */
+.page{padding:12px 12px 78px}
+.scr{display:none}
+.scr.on{display:block}
+
+/* BRAND STRIP */
+
+
+/* CONTROLLER CARD */
+.cc{border:1px solid var(--rule);border-radius:var(--r);margin-bottom:7px;background:var(--ink2);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cc-in{padding:11px 13px;display:flex;align-items:center;gap:11px}
+.cc-stripe{width:3px;height:38px;border-radius:2px;flex-shrink:0}
+.cc-body{flex:1;min-width:0}
+.cc-model{font-size:13px;font-weight:600;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc-brand{font-family:var(--mono);font-size:10px;color:var(--fg3);letter-spacing:.04em;text-transform:uppercase;margin-top:1px}
+.cc-pills{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.pi{font-family:var(--mono);font-size:9px;font-weight:500;padding:2px 6px;border-radius:3px}
+.pi-b{background:#3eb8e018;color:var(--cold);border:1px solid #3eb8e030}
+.pi-g{background:#3ecf8e18;color:var(--go);border:1px solid #3ecf8e30}
+.pi-w{background:#e8a84a18;color:var(--warn);border:1px solid #e8a84a30}
+
+/* BACK */
+.back-btn{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--cold);background:none;border:none;cursor:pointer;padding:0;margin-bottom:12px}
+
+/* DETAIL HEADER */
+.dh{border:1px solid var(--rule);border-radius:var(--r);background:var(--ink2);padding:14px;margin-bottom:8px;position:relative;overflow:hidden}
+.dh::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:var(--dcolor,var(--cold))}
+.dh-brand{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);margin-bottom:4px}
+.dh-model{font-size:18px;font-weight:600;color:var(--fg);margin-bottom:6px}
+.dh-desc{font-size:11px;font-weight:300;color:var(--fg2);line-height:1.6}
+
+/* COLLAPSIBLE */
+.sec{border:1px solid var(--rule);border-radius:var(--r);background:var(--ink2);margin-bottom:8px;overflow:hidden}
+.sec-hd{padding:11px 13px;display:flex;align-items:center;gap:9px;cursor:pointer;-webkit-tap-highlight-color:transparent;border-bottom:1px solid transparent}
+.sec-hd.open{border-bottom-color:var(--rule)}
+.sec-ico{width:26px;height:26px;border-radius:5px;display:grid;place-items:center;flex-shrink:0}
+.sec-ico i{font-size:14px}
+.ico-key{background:#e8a84a12;color:var(--warn)}
+.ico-gear{background:#3eb8e012;color:var(--cold)}
+.ico-bell{background:#e0525212;color:var(--red)}
+.sec-title{font-size:12px;font-weight:600;color:var(--fg);flex:1}
+.sec-badge{font-family:var(--mono);font-size:10px;color:var(--fg3);background:var(--ink3);border:1px solid var(--rule);padding:2px 7px;border-radius:3px}
+.sec-chev{font-size:13px;color:var(--fg3);transition:transform .2s}
+.sec-chev.open{transform:rotate(180deg)}
+.sec-body{display:none}
+.sec-body.open{display:block}
+
+/* ACCESS */
+.ac-wrap{padding:12px 13px}
+.ac-lvl{margin-bottom:14px}
+.ac-lvl:last-child{margin-bottom:0}
+.ac-name{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);margin-bottom:7px;border-left:2px solid var(--rule2);padding-left:7px}
+.pwd-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.pwd-lbl{font-size:11px;color:var(--fg3);min-width:70px}
+.pwd-chip{font-family:var(--mono);font-size:14px;font-weight:500;background:var(--warn);color:#1a1205;padding:3px 11px;border-radius:4px}
+.pwd-none{font-family:var(--mono);font-size:12px;color:var(--go)}
+.steps{margin-top:6px}
+.step{display:flex;align-items:flex-start;gap:8px;padding:4px 0}
+.step-n{width:16px;height:16px;border:1px solid var(--rule2);border-radius:50%;font-family:var(--mono);font-size:9px;color:var(--fg3);display:grid;place-items:center;flex-shrink:0;margin-top:1px}
+.step-t{font-size:12px;color:var(--fg2);line-height:1.5}
+.kbd{display:inline-block;font-family:var(--mono);font-size:10px;background:var(--ink3);border:1px solid var(--rule2);color:var(--cold);padding:1px 6px;border-radius:3px;margin:0 2px}
+.ac-note{font-size:10px;color:var(--fg3);margin-top:7px;line-height:1.5;padding:6px 9px;background:var(--ink3);border-radius:4px;border-left:2px solid var(--rule2)}
+
+/* PARAMS */
+.ps-wrap{padding:8px 13px;border-bottom:1px solid var(--rule)}
+.ps-wrap input{width:100%;background:var(--ink3);border:1px solid var(--rule);border-radius:5px;padding:6px 9px;font-size:12px;font-family:var(--sans);color:var(--fg);outline:none}
+.ps-wrap input::placeholder{color:var(--fg3)}
+.cat-row{display:flex;gap:4px;overflow-x:auto;padding:7px 13px;scrollbar-width:none;border-bottom:1px solid var(--rule)}
+.cat-row::-webkit-scrollbar{display:none}
+.cat-btn{flex-shrink:0;font-family:var(--mono);font-size:9px;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:3px;border:1px solid var(--rule);background:transparent;color:var(--fg3);cursor:pointer}
+.cat-btn.on{background:var(--cold2);color:var(--fg);border-color:var(--cold2)}
+.prow{display:flex;align-items:flex-start;padding:9px 13px;border-bottom:1px solid var(--rule);gap:10px}
+.prow:last-child{border-bottom:none}
+.pcode{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--cold);background:#3eb8e010;border:1px solid #3eb8e025;padding:2px 6px;border-radius:3px;min-width:38px;text-align:center;flex-shrink:0}
+.pi-info{flex:1;min-width:0}
+.pn{font-size:12px;font-weight:500;color:var(--fg);line-height:1.3}
+.pn-el{font-size:10px;color:var(--fg3);margin-top:1px}
+.pr{font-size:10px;color:var(--fg3);margin-top:2px}
+.pd{font-size:10px;color:var(--go);font-weight:500;margin-top:1px}
+.plv{font-family:var(--mono);font-size:8px;letter-spacing:.05em;text-transform:uppercase;padding:1px 5px;border-radius:2px;margin-top:3px;display:inline-block}
+.lv1{background:#3ecf8e12;color:var(--go);border:1px solid #3ecf8e25}
+.lv2{background:#3eb8e012;color:var(--cold);border:1px solid #3eb8e025}
+.lvf{background:#e8a84a12;color:var(--warn);border:1px solid #e8a84a25}
+
+/* ALARMS */
+.arow{padding:9px 13px;border-bottom:1px solid var(--rule);display:flex;gap:10px;align-items:flex-start}
+.arow:last-child{border-bottom:none}
+.acode{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--red);background:#e0525212;border:1px solid #e0525230;padding:2px 7px;border-radius:3px;min-width:42px;text-align:center;flex-shrink:0}
+.ai{flex:1}
+.an{font-size:12px;font-weight:500;color:var(--fg)}
+.anel{font-size:10px;color:var(--fg3);margin-top:1px}
+.ac{font-size:10px;color:var(--fg3);margin-top:3px}
+.af{font-size:10px;color:var(--go);font-weight:500;margin-top:3px}
+
+/* SEARCH RESULTS */
+.sr{border:1px solid var(--rule);border-radius:var(--r);background:var(--ink2);padding:10px 13px;margin-bottom:6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sr-type{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);margin-bottom:4px}
+.sr-row{display:flex;align-items:center;gap:8px}
+.sr-name{font-size:13px;font-weight:500;color:var(--fg)}
+.sr-meta{font-size:10px;color:var(--fg3);margin-top:3px}
+.sr-fix{font-size:10px;color:var(--go);margin-top:2px}
+.empty{text-align:center;padding:48px 20px;color:var(--fg3);font-size:13px;line-height:1.7}
+
+/* QUICK REF */
+.qc{border:1px solid var(--rule);border-radius:var(--r);background:var(--ink2);margin-bottom:7px;overflow:hidden}
+.qc-hd{padding:10px 13px;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:8px}
+.qc-stripe{width:3px;height:28px;border-radius:2px;flex-shrink:0}
+.qc-model{font-size:12px;font-weight:600;color:var(--fg)}
+.qc-brand{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg3)}
+.qc-body{padding:10px 13px}
+.ql{margin-bottom:8px}
+.ql:last-child{margin-bottom:0}
+.ql-name{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);margin-bottom:4px}
+.ql-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ql-seq{font-size:10px;color:var(--fg3)}
+.ql-link{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:10px;font-family:var(--mono);color:var(--cold2);background:none;border:none;cursor:pointer;padding:0}
+.div-label{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);margin:10px 0 6px 2px}
+
+/* ASSISTANT */
+.asst-wrap{display:flex;flex-direction:column;height:calc(100vh - 142px)}
+.asst-msgs{flex:1;overflow-y:auto;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.asst-msgs::-webkit-scrollbar{width:3px}
+.asst-msgs::-webkit-scrollbar-thumb{background:var(--rule)}
+.msg{margin-bottom:10px;display:flex;align-items:flex-start;gap:8px}
+.msg.usr{flex-direction:row-reverse}
+.av{width:26px;height:26px;border-radius:4px;flex-shrink:0;display:grid;place-items:center;font-family:var(--mono);font-size:9px;font-weight:500}
+.av.ai{background:#3eb8e020;border:1px solid #3eb8e040;color:var(--cold)}
+.av.you{background:var(--ink3);border:1px solid var(--rule);color:var(--fg3)}
+.bubble{max-width:calc(100% - 38px);padding:9px 11px;border-radius:var(--r);font-size:12px;line-height:1.6}
+.bubble.ai{background:var(--ink2);border:1px solid var(--rule);color:var(--fg)}
+.bubble.usr{background:var(--ink3);border:1px solid var(--rule);color:var(--fg2)}
+.rc{margin-top:8px;border:1px solid var(--rule2);border-radius:var(--r);background:var(--ink3);overflow:hidden}
+.rc-hd{padding:7px 10px;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:6px}
+.rc-stripe{width:3px;height:18px;border-radius:2px;flex-shrink:0}
+.rc-model{font-size:11px;font-weight:600;color:var(--fg)}
+.rc-sec{font-family:var(--mono);font-size:9px;color:var(--fg3);letter-spacing:.06em;text-transform:uppercase}
+.rc-rows{padding:6px 10px}
+.rc-row{padding:4px 0;border-bottom:1px solid var(--rule);display:flex;gap:8px;align-items:flex-start}
+.rc-row:last-child{border-bottom:none}
+.rc-code{font-family:var(--mono);font-size:10px;padding:1px 5px;border-radius:3px;flex-shrink:0;min-width:34px;text-align:center}
+.rc-code.p{color:var(--cold);background:#3eb8e010;border:1px solid #3eb8e025}
+.rc-code.a{color:var(--red);background:#e0525212;border:1px solid #e0525230}
+.rc-code.w{color:var(--warn);background:#e8a84a18;border:1px solid #e8a84a30}
+.rc-val{font-size:11px;color:var(--fg2);flex:1}
+.rc-def{font-size:10px;color:var(--go);margin-top:1px}
+.goto-btn{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-top:1px solid var(--rule);font-size:11px;color:var(--cold);font-family:var(--mono);cursor:pointer;background:none;border-left:none;border-right:none;border-bottom:none;width:100%;-webkit-tap-highlight-color:transparent}
+.goto-btn i{font-size:13px}
+.asst-bar{padding:8px 0 0;border-top:1px solid var(--rule);display:flex;gap:6px;align-items:flex-end}
+.asst-input{flex:1;background:var(--ink3);border:1px solid var(--rule);border-radius:var(--r);padding:9px 11px;font-size:13px;font-family:var(--sans);color:var(--fg);outline:none;resize:none;min-height:38px;max-height:90px;line-height:1.4}
+.asst-input:focus{border-color:var(--cold2)}
+.asst-input::placeholder{color:var(--fg3)}
+.asst-send{width:38px;height:38px;flex-shrink:0;background:var(--cold2);border:none;border-radius:var(--r);color:var(--fg);cursor:pointer;display:grid;place-items:center}
+.asst-send i{font-size:16px}
+.typing{display:flex;align-items:center;gap:4px;padding:2px 0}
+.typing span{width:5px;height:5px;border-radius:50%;background:var(--fg3);display:inline-block;animation:blink 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+.sq-wrap{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.sq{font-size:11px;color:var(--fg2);background:var(--ink2);border:1px solid var(--rule);border-radius:4px;padding:4px 9px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+</style>
+
+<script>
+// PWA: inject manifest dynamically so app works as single file
+(function(){
+  var manifest = {   "name": "ColdTech Pro",   "short_name": "ColdTech",   "description": "Refrigeration controller reference for technicians",   "start_url": ".",   "display": "standalone",   "background_color": "#1a1f2e",   "theme_color": "#1a1f2e",   "orientation": "portrait-primary",   "icons": [     {"src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjM4IiBmaWxsPSIjMWExZjJlIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNzAiIHN0cm9rZT0iIzNlYjhlMCIgc3Ryb2tlLXdpZHRoPSI2IiBmaWxsPSJub25lIi8+PGxpbmUgeDE9Ijk2IiB5MT0iMjYiIHgyPSI5NiIgeTI9IjE2NiIgc3Ryb2tlPSIjM2ViOGUwIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSIyNiIgeTE9Ijk2IiB4Mj0iMTY2IiB5Mj0iOTYiIHN0cm9rZT0iIzNlYjhlMCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNDYiIHkxPSI0NiIgeDI9IjE0NiIgeTI9IjE0NiIgc3Ryb2tlPSIjM2ViOGUwNjAiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjE0NiIgeTE9IjQ2IiB4Mj0iNDYiIHkyPSIxNDYiIHN0cm9rZT0iIzNlYjhlMDYwIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9Ijk2IiBjeT0iOTYiIHI9IjE0IiBmaWxsPSIjM2ViOGUwIi8+PC9zdmc+", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any maskable"},     {"src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjEwMiIgZmlsbD0iIzFhMWYyZSIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTg2IiBzdHJva2U9IiMzZWI4ZTAiIHN0cm9rZS13aWR0aD0iMTYiIGZpbGw9Im5vbmUiLz48bGluZSB4MT0iMjU2IiB5MT0iNzAiIHgyPSIyNTYiIHkyPSI0NDIiIHN0cm9rZT0iIzNlYjhlMCIgc3Ryb2tlLXdpZHRoPSIxOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjcwIiB5MT0iMjU2IiB4Mj0iNDQyIiB5Mj0iMjU2IiBzdHJva2U9IiMzZWI4ZTAiIHN0cm9rZS13aWR0aD0iMTgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSIxMjAiIHkxPSIxMjAiIHgyPSIzOTIiIHkyPSIzOTIiIHN0cm9rZT0iIzNlYjhlMDYwIiBzdHJva2Utd2lkdGg9IjEzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iMzkyIiB5MT0iMTIwIiB4Mj0iMTIwIiB5Mj0iMzkyIiBzdHJva2U9IiMzZWI4ZTA2MCIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIzNiIgZmlsbD0iIzNlYjhlMCIvPjwvc3ZnPg==", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any maskable"}   ] };
+  var blob = new Blob([JSON.stringify(manifest)], {type:'application/json'});
+  var url  = URL.createObjectURL(blob);
+  var link = document.querySelector('link[rel="manifest"]');
+  if (link) link.href = url;
+})();
+</script>
+
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-top">
+    <svg class="logo-svg" viewBox="0 0 26 26" fill="none">
+      <circle cx="13" cy="13" r="12" stroke="#3eb8e0" stroke-width="1.2"/>
+      <line x1="13" y1="3" x2="13" y2="23" stroke="#3eb8e0" stroke-width="1.4" stroke-linecap="round"/>
+      <line x1="3" y1="13" x2="23" y2="13" stroke="#3eb8e0" stroke-width="1.4" stroke-linecap="round"/>
+      <line x1="5.93" y1="5.93" x2="20.07" y2="20.07" stroke="#3eb8e060" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="20.07" y1="5.93" x2="5.93" y2="20.07" stroke="#3eb8e060" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="13" cy="13" r="2.5" fill="#3eb8e0"/>
+    </svg>
+    <div>
+      <div class="logo-name">ColdTech Pro</div>
+      <div class="logo-sub">Controller Reference</div>
+    </div>
+    <div class="hdr-badge" id="badge">7 controllers</div>
+  </div>
+  <div class="search-bar">
+    <i class="ti ti-search"></i>
+    <input id="gsearch" placeholder="Search params, alarms, models…" autocomplete="off" spellcheck="false">
+  </div>
+</header>
+
+<div class="page">
+  <div class="scr on" id="scr-browse">
+    <div id="ctrl-list"></div>
+  </div>
+  <div class="scr" id="scr-detail">
+    <button class="back-btn" id="back-btn"><i class="ti ti-arrow-left"></i> All controllers</button>
+    <div id="detail-body"></div>
+  </div>
+  <div class="scr" id="scr-search">
+    <div id="search-body"></div>
+  </div>
+  <div class="scr" id="scr-quick">
+    <div class="div-label">All passwords at a glance</div>
+    <div id="quick-body"></div>
+  </div>
+  <div class="scr" id="scr-asst">
+    <div class="asst-wrap">
+      <div class="asst-msgs" id="chat-msgs"></div>
+      <div class="asst-bar">
+        <textarea class="asst-input" id="chat-in"
+          placeholder="Ask anything… passwords, alarms, parameters, in English or Greek"
+          rows="1"></textarea>
+        <button class="asst-send" id="chat-send"><i class="ti ti-send"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nb on" id="nb-browse"><i class="ti ti-layout-list"></i>Browse</button>
+  <button class="nb"    id="nb-quick"><i class="ti ti-key"></i>Passwords</button>
+  <button class="nb"    id="nb-search"><i class="ti ti-search"></i>Search</button>
+  <button class="nb"    id="nb-asst"><i class="ti ti-message-circle"></i>Assistant</button>
+</nav>
+
+<script>
+const DB = [
+
+// ── 1. DIXELL XR60CX ─────────────────────────────────────────────────────
+{
+  id:'xr60cx', brand:'Dixell', model:'XR60CX', color:'#00aaff',
+  desc:'Digital controller with defrost and fan management. Format 32x74mm. 3 relay outputs: compressor, fan, defrost (electric or hot gas). Up to 4 NTC/PTC probes. HOT KEY / ModBUS-RTU.',
+  app:'Medium/low temperature ventilated refrigerating units',
+  sensor:'NTC or PTC (up to 4 probes)',
+  access:[
+    {
+      level:'User level — Pr1',
+      password:'none',
+      steps:[
+        {t:'Press', key:'SET + ▼', note:'together for 3 seconds'},
+        {t:'°C/°F LED blinks — you are in Pr1'},
+        {t:'Use', key:'▲ / ▼', note:'to scroll parameters'},
+        {t:'Press', key:'SET', note:'to view or edit a value'},
+        {t:'Exit:', key:'SET + ▲', note:'or wait 15 seconds'}
+      ],
+      note:'Values are stored even if you exit by timeout.'
+    },
+    {
+      level:'Hidden menu — Pr2 (installer)',
+      password:'none — no numeric password',
+      steps:[
+        {t:'Enter Pr1 first:', key:'SET + ▼', note:'3 seconds'},
+        {t:'Release keys, then immediately press', key:'SET + ▼', note:'again for 7+ seconds'},
+        {t:'"Pr2" label appears, followed by first parameter "HY"'},
+        {t:'Navigate with', key:'▲ / ▼', note:'press SET to edit'},
+        {t:'Exit:', key:'SET + ▲', note:'or wait 15 seconds'}
+      ],
+      note:'To move a parameter from Pr2 to Pr1: press SET + ▼ while on that parameter. Decimal point lights when parameter is also in Pr1.'
+    },
+    {
+      level:'Keyboard lock / unlock',
+      password:'—',
+      steps:[
+        {t:'Lock:', key:'▲ + ▼', note:'hold 3 seconds — "POF" displayed'},
+        {t:'Unlock:', key:'▲ + ▼', note:'hold 3 seconds — "Pon" displayed'}
+      ],
+      note:''
+    }
+  ],
+  params:[
+    // REGULATION
+    {code:'Set', name_en:'Set point',                         name_el:'Σημείο ρύθμισης',                         range:'LS÷US',          def:'-5.0',  unit:'°C', cat:'Temperature', level:'—'},
+    {code:'Hy',  name_en:'Differential (hysteresis)',         name_el:'Διαφορικό θερμοστάτη',                    range:'0.1÷25.5°C',     def:'2.0',   unit:'°C', cat:'Temperature', level:'Pr1'},
+    {code:'LS',  name_en:'Minimum set point',                 name_el:'Ελάχιστη τιμή ρύθμισης',                 range:'-50°C÷SET',      def:'-50.0', unit:'°C', cat:'Temperature', level:'Pr2'},
+    {code:'US',  name_en:'Maximum set point',                 name_el:'Μέγιστη τιμή ρύθμισης',                  range:'SET÷110°C',      def:'110',   unit:'°C', cat:'Temperature', level:'Pr2'},
+    {code:'Ot',  name_en:'Thermostat probe calibration',      name_el:'Βαθμονόμηση αισθητήρα θερμοστάτη',       range:'-12÷12°C',       def:'0.0',   unit:'°C', cat:'Temperature', level:'Pr1'},
+    {code:'P2P', name_en:'Evaporator probe presence',         name_el:'Παρουσία αισθητήρα εξατμιστή',           range:'n=no; y=yes',    def:'y',     unit:'',   cat:'Temperature', level:'Pr1'},
+    {code:'OE',  name_en:'Evaporator probe calibration',      name_el:'Βαθμονόμηση αισθητήρα εξατμιστή',        range:'-12÷12°C',       def:'0.0',   unit:'°C', cat:'Temperature', level:'Pr2'},
+    {code:'P3P', name_en:'Third probe presence',              name_el:'Παρουσία τρίτου αισθητήρα',               range:'n=no; y=yes',    def:'n',     unit:'',   cat:'Temperature', level:'Pr2'},
+    {code:'O3',  name_en:'Third probe calibration',           name_el:'Βαθμονόμηση τρίτου αισθητήρα',           range:'-12÷12°C',       def:'0',     unit:'°C', cat:'Temperature', level:'Pr2'},
+    {code:'P4P', name_en:'Fourth probe presence',             name_el:'Παρουσία τέταρτου αισθητήρα',             range:'n=no; y=yes',    def:'n',     unit:'',   cat:'Temperature', level:'Pr2'},
+    {code:'O4',  name_en:'Fourth probe calibration',          name_el:'Βαθμονόμηση τέταρτου αισθητήρα',         range:'-12÷12°C',       def:'0',     unit:'°C', cat:'Temperature', level:'Pr2'},
+    {code:'OdS', name_en:'Outputs delay at start-up',         name_el:'Καθυστέρηση εξόδων κατά εκκίνηση',        range:'0÷255 min',      def:'0',     unit:'min',cat:'Compressor',  level:'Pr2'},
+    {code:'AC',  name_en:'Anti-short cycle delay',            name_el:'Καθυστέρηση αντι-κύκλου',                 range:'0÷50 min',       def:'1',     unit:'min',cat:'Compressor',  level:'Pr1'},
+    {code:'rtr', name_en:'P1-P2 % for regulation',            name_el:'Ποσοστό P1-P2 για ρύθμιση',               range:'0÷100',          def:'100',   unit:'',   cat:'Compressor',  level:'Pr2'},
+    {code:'CCt', name_en:'Continuous cycle duration',         name_el:'Διάρκεια συνεχούς κύκλου',                range:'0÷24.0h',        def:'0.0',   unit:'h',  cat:'Compressor',  level:'Pr2'},
+    {code:'CCS', name_en:'Set point for continuous cycle',    name_el:'Σημείο ρύθμισης συνεχούς κύκλου',        range:'-55÷150°C',      def:'-5',    unit:'°C', cat:'Compressor',  level:'Pr2'},
+    {code:'COn', name_en:'Compressor ON time with faulty probe',  name_el:'Χρόνος ON συμπιεστή με βλάβη αισθητήρα', range:'0÷255 min',  def:'15',    unit:'min',cat:'Compressor',  level:'Pr2'},
+    {code:'COF', name_en:'Compressor OFF time with faulty probe', name_el:'Χρόνος OFF συμπιεστή με βλάβη αισθητήρα',range:'0÷255 min',  def:'30',    unit:'min',cat:'Compressor',  level:'Pr2'},
+    // DISPLAY
+    {code:'CF',  name_en:'Temperature unit °C / °F',          name_el:'Μονάδα θερμοκρασίας °C / °F',             range:'°C or °F',       def:'°C',    unit:'',   cat:'Display',     level:'Pr2'},
+    {code:'rES', name_en:'Resolution (decimal point)',         name_el:'Ανάλυση (δεκαδικό ψηφίο)',                range:'in=1°C; dE=0.1°C',def:'dE',   unit:'',   cat:'Display',     level:'Pr1'},
+    {code:'Lod', name_en:'Probe displayed on main display',   name_el:'Αισθητήρας στην κύρια οθόνη',             range:'P1;P2;P3;P4;SET',def:'P1',    unit:'',   cat:'Display',     level:'Pr2'},
+    {code:'dLy', name_en:'Display temperature delay',         name_el:'Καθυστέρηση εμφάνισης θερμοκρασίας',      range:'0÷20.0 min',     def:'0',     unit:'min',cat:'Display',     level:'Pr2'},
+    {code:'dtr', name_en:'P1-P2 % for display',               name_el:'Ποσοστό P1-P2 για οθόνη',                 range:'1÷99',           def:'50',    unit:'',   cat:'Display',     level:'Pr2'},
+    // DEFROST
+    {code:'tdF', name_en:'Defrost type',                       name_el:'Τύπος απόψυξης',                          range:'EL=electric; in=hot gas', def:'EL', unit:'', cat:'Defrost', level:'Pr1'},
+    {code:'dFP', name_en:'Probe for defrost termination',      name_el:'Αισθητήρας τερματισμού απόψυξης',         range:'nP;P1;P2;P3;P4',def:'P2',    unit:'',   cat:'Defrost',     level:'Pr2'},
+    {code:'dtE', name_en:'Defrost termination temperature',    name_el:'Θερμοκρασία τέλους απόψυξης',             range:'-50÷50°C',       def:'8',     unit:'°C', cat:'Defrost',     level:'Pr1'},
+    {code:'IdF', name_en:'Interval between defrost cycles',   name_el:'Διάστημα μεταξύ αποψύξεων',               range:'1÷120 h',        def:'6',     unit:'h',  cat:'Defrost',     level:'Pr1'},
+    {code:'MdF', name_en:'Maximum defrost duration',          name_el:'Μέγιστη διάρκεια απόψυξης',               range:'0÷255 min',      def:'30',    unit:'min',cat:'Defrost',     level:'Pr1'},
+    {code:'dSd', name_en:'Start defrost delay',               name_el:'Καθυστέρηση έναρξης απόψυξης',            range:'0÷99 min',       def:'0',     unit:'min',cat:'Defrost',     level:'Pr2'},
+    {code:'dFd', name_en:'Display during defrost',             name_el:'Ένδειξη κατά την απόψυξη',                range:'rt;it;SEt;DEF',  def:'it',    unit:'',   cat:'Defrost',     level:'Pr2'},
+    {code:'dAd', name_en:'Max display delay after defrost',   name_el:'Μέγιστη καθυστέρηση οθόνης μετά απόψυξη',range:'0÷255 min',      def:'30',    unit:'min',cat:'Defrost',     level:'Pr2'},
+    {code:'Fdt', name_en:'Draining time after defrost',       name_el:'Χρόνος αποστράγγισης',                    range:'0÷120 min',      def:'0',     unit:'min',cat:'Defrost',     level:'Pr2'},
+    {code:'dPo', name_en:'First defrost after start-up',      name_el:'Πρώτη απόψυξη μετά εκκίνηση',             range:'n=after IdF; y=immediately', def:'n', unit:'', cat:'Defrost', level:'Pr2'},
+    {code:'dAF', name_en:'Defrost delay after fast freeze',   name_el:'Καθυστέρηση απόψυξης μετά ταχεία ψύξη',  range:'0÷23.5h',        def:'0.0',   unit:'h',  cat:'Defrost',     level:'Pr2'},
+    // FANS
+    {code:'FnC', name_en:'Fan operating mode',                 name_el:'Τρόπος λειτουργίας ανεμιστήρων',          range:'C-n;o-n;C-y;o-Y', def:'o-n', unit:'',   cat:'Fans',        level:'Pr1'},
+    {code:'Fnd', name_en:'Fan delay after defrost',            name_el:'Καθυστέρηση ανεμιστήρα μετά απόψυξη',    range:'0÷255 min',      def:'10',    unit:'min',cat:'Fans',        level:'Pr1'},
+    {code:'Fct', name_en:'Fan forced activation differential', name_el:'Διαφορικό αναγκαστικής ενεργοποίησης',   range:'0÷59°C',         def:'10',    unit:'°C', cat:'Fans',        level:'Pr2'},
+    {code:'FSt', name_en:'Fan stop temperature',               name_el:'Θερμοκρασία διακοπής ανεμιστήρα',        range:'-50÷50°C',       def:'2',     unit:'°C', cat:'Fans',        level:'Pr1'},
+    {code:'Fon', name_en:'Fan ON time with compressor off',    name_el:'Χρόνος ON ανεμιστήρα χωρίς συμπιεστή',  range:'0÷15 min',       def:'0',     unit:'min',cat:'Fans',        level:'Pr2'},
+    {code:'FoF', name_en:'Fan OFF time with compressor off',   name_el:'Χρόνος OFF ανεμιστήρα χωρίς συμπιεστή', range:'0÷15 min',       def:'0',     unit:'min',cat:'Fans',        level:'Pr2'},
+    {code:'FAP', name_en:'Probe for fan management',           name_el:'Αισθητήρας ελέγχου ανεμιστήρα',          range:'nP;P1;P2;P3;P4', def:'P2',    unit:'',   cat:'Fans',        level:'Pr2'},
+    // ALARMS
+    {code:'ALc', name_en:'Temperature alarms configuration',  name_el:'Ρύθμιση συναγερμών θερμοκρασίας',        range:'rE=relative; Ab=absolute', def:'Ab', unit:'', cat:'Alarms', level:'Pr2'},
+    {code:'ALU', name_en:'High temperature alarm',             name_el:'Συναγερμός υψηλής θερμοκρασίας',          range:'SET÷110°C',      def:'110',   unit:'°C', cat:'Alarms',      level:'Pr1'},
+    {code:'ALL', name_en:'Low temperature alarm',              name_el:'Συναγερμός χαμηλής θερμοκρασίας',         range:'-50÷SET°C',      def:'-50.0', unit:'°C', cat:'Alarms',      level:'Pr1'},
+    {code:'AFH', name_en:'Alarm differential / fan recovery',  name_el:'Διαφορικό συναγερμού / ανάκτησης',       range:'0.1÷25.5°C',     def:'1',     unit:'°C', cat:'Alarms',      level:'Pr2'},
+    {code:'ALd', name_en:'Temperature alarm delay',            name_el:'Καθυστέρηση συναγερμού θερμοκρασίας',    range:'0÷255 min',      def:'15',    unit:'min',cat:'Alarms',      level:'Pr2'},
+    {code:'dAO', name_en:'Alarm exclusion delay at start-up', name_el:'Καθυστέρηση συναγερμού κατά εκκίνηση',    range:'0÷23.5h',        def:'1.3',   unit:'h',  cat:'Alarms',      level:'Pr2'},
+    {code:'AP2', name_en:'Condenser probe for alarm',          name_el:'Αισθητήρας συμπυκνωτή για συναγερμό',    range:'nP;P1;P2;P3;P4', def:'P4',    unit:'',   cat:'Alarms',      level:'Pr2'},
+    {code:'AL2', name_en:'Condenser low temp alarm',           name_el:'Συναγερμός χαμηλής θερμ. συμπυκνωτή',   range:'-55÷150°C',      def:'-40',   unit:'°C', cat:'Alarms',      level:'Pr2'},
+    {code:'AU2', name_en:'Condenser high temp alarm',          name_el:'Συναγερμός υψηλής θερμ. συμπυκνωτή',    range:'-55÷150°C',      def:'110',   unit:'°C', cat:'Alarms',      level:'Pr2'},
+    {code:'AH2', name_en:'Condenser alarm recovery differential', name_el:'Διαφορικό ανάκτησης συμπυκνωτή',     range:'0.1÷25.5°C',     def:'5',     unit:'°C', cat:'Alarms',      level:'Pr2'},
+    {code:'Ad2', name_en:'Condenser alarm delay',              name_el:'Καθυστέρηση συναγερμού συμπυκνωτή',      range:'0÷254 min',      def:'15',    unit:'min',cat:'Alarms',      level:'Pr2'},
+    {code:'bLL', name_en:'Compressor off on condenser low alarm', name_el:'Παύση συμπιεστή σε χαμηλή θερμ. συμπυκνωτή', range:'n;y',  def:'n',     unit:'',   cat:'Alarms',      level:'Pr2'},
+    {code:'AC2', name_en:'Compressor off on condenser high alarm',name_el:'Παύση συμπιεστή σε υψηλή θερμ. συμπυκνωτή', range:'n;y',  def:'n',     unit:'',   cat:'Alarms',      level:'Pr2'},
+    // DIGITAL INPUT
+    {code:'i1P', name_en:'Digital input polarity',             name_el:'Πολικότητα ψηφιακής εισόδου',            range:'oP=open; CL=close', def:'CL',  unit:'',   cat:'Digital Input',level:'Pr1'},
+    {code:'i1F', name_en:'Digital input function',             name_el:'Λειτουργία ψηφιακής εισόδου',            range:'EAL;bAL;PAL;dor;dEF;Htr;ES', def:'dor', unit:'', cat:'Digital Input', level:'Pr1'},
+    {code:'did', name_en:'Digital input alarm delay',          name_el:'Καθυστέρηση συναγερμού ψηφιακής εισόδου',range:'0÷255 min',      def:'15',    unit:'min',cat:'Digital Input',level:'Pr1'},
+    {code:'nPS', name_en:'Pressure switch activation count',   name_el:'Αριθμός ενεργοποιήσεων πρεσσοστάτη',    range:'0÷15',           def:'15',    unit:'',   cat:'Digital Input',level:'Pr2'},
+    {code:'odc', name_en:'Compressor/fan status on door open', name_el:'Κατάσταση εξόδων με ανοιχτή πόρτα',     range:'no;Fan;CPr;F_C', def:'F-C',   unit:'',   cat:'Digital Input',level:'Pr2'},
+    {code:'HES', name_en:'Energy saving set point increase',   name_el:'Αύξηση σημείου κατά εξοικονόμηση',       range:'-30÷30°C',       def:'0',     unit:'°C', cat:'Digital Input',level:'Pr2'},
+    // GENERAL
+    {code:'PbC', name_en:'Probe type',                         name_el:'Τύπος αισθητήρα',                         range:'Ptc; ntc',        def:'ntc',   unit:'',   cat:'General',     level:'Pr2'},
+    {code:'Adr', name_en:'Serial address ModBUS',              name_el:'Διεύθυνση σειριακής ModBUS',              range:'1÷247',          def:'1',     unit:'',   cat:'General',     level:'Pr2'},
+    {code:'onF', name_en:'ON/OFF key enable',                  name_el:'Ενεργοποίηση πλήκτρου ON/OFF',           range:'nu;oFF;ES',      def:'ntc',   unit:'',   cat:'General',     level:'Pr1'},
+  ],
+  alarms:[
+    {code:'P1',  desc_en:'Room probe failure',                desc_el:'Βλάβη αισθητήρα θαλάμου',           cause:'Open or short circuit on thermostat probe',      fix:'Check probe wiring. Compressor follows COn/COF cycle.'},
+    {code:'P2',  desc_en:'Evaporator probe failure',          desc_el:'Βλάβη αισθητήρα εξατμιστή',         cause:'Open or short circuit on evaporator probe',      fix:'Check probe at evaporator fins. Defrost ends by time only.'},
+    {code:'P3',  desc_en:'Third probe failure',               desc_el:'Βλάβη τρίτου αισθητήρα',            cause:'Open or short circuit on probe 3',               fix:'Check probe wiring. Outputs unchanged.'},
+    {code:'P4',  desc_en:'Fourth probe failure',              desc_el:'Βλάβη τέταρτου αισθητήρα',          cause:'Open or short circuit on probe 4 (HOT KEY)',     fix:'Check HOT KEY connector probe.'},
+    {code:'HA',  desc_en:'High temperature alarm',            desc_el:'Συναγερμός υψηλής θερμοκρασίας',    cause:'Room temperature exceeded ALU threshold',        fix:'Check door seals, refrigerant charge, condenser. Outputs unchanged.'},
+    {code:'LA',  desc_en:'Low temperature alarm',             desc_el:'Συναγερμός χαμηλής θερμοκρασίας',   cause:'Room temperature below ALL threshold',           fix:'Check defrost settings and heater operation.'},
+    {code:'HA2', desc_en:'Condenser high temperature',        desc_el:'Υψηλή θερμοκρασία συμπυκνωτή',      cause:'Condenser temperature exceeded AU2 threshold',   fix:'Check condenser fan and clean condenser.'},
+    {code:'LA2', desc_en:'Condenser low temperature',         desc_el:'Χαμηλή θερμοκρασία συμπυκνωτή',     cause:'Condenser temperature below AL2 threshold',      fix:'Check condenser circuit. Depends on bLL setting.'},
+    {code:'dA',  desc_en:'Door open alarm',                   desc_el:'Συναγερμός ανοιχτής πόρτας',         cause:'Door switch active beyond did delay',            fix:'Check door seal and door switch wiring.'},
+    {code:'EA',  desc_en:'External alarm',                    desc_el:'Εξωτερικός συναγερμός',              cause:'Digital input activated (i1F=EAL)',              fix:'Check external alarm source. Outputs unchanged.'},
+    {code:'CA',  desc_en:'Serious alarm / pressure switch',   desc_el:'Σοβαρός συναγερμός / πρεσσοστάτης', cause:'i1F=bAL or i1F=PAL triggered',                  fix:'All outputs OFF. For PAL: switch OFF then ON to restart.'},
+  ]
+},
+
+// ── 2. DIXELL XLR130C / XLR170C ──────────────────────────────────────────
+{
+  id:'xlr130', brand:'Dixell', model:'XLR130C / XLR170C', color:'#00aaff',
+  desc:'Cold room controller 210×230mm. XLR130: 4 relay outputs. XLR170: 6 relay outputs (adds fan and second defrost). NTC/PTC, RS485 ModBUS. Cool Mate series.',
+  app:'Cold rooms — medium / low temperature',
+  sensor:'NTC or PTC (3 inputs)',
+  access:[
+    {
+      level:'User level — Pr1 (no password)',
+      password:'none',
+      steps:[
+        {t:'Press', key:'SET + ▼', note:'together for a few seconds'},
+        {t:'°C LED blinks — you are in Pr1'},
+        {t:'Use', key:'▲ / ▼', note:'to scroll, SET to edit'},
+        {t:'Exit:', key:'SET + ▲', note:'or wait 15 seconds'}
+      ],
+      note:''
+    },
+    {
+      level:'Installer level — Pr2',
+      password:'321',
+      steps:[
+        {t:'Enter Pr1, scroll to parameter', key:'"Pr2"', note:'press SET'},
+        {t:'"PAS" flashes, then "0 - -" with zero blinking'},
+        {t:'Enter', key:'3', note:'confirm SET → enter'}, 
+        {t:'Enter', key:'2', note:'confirm SET → enter'},
+        {t:'Enter', key:'1', note:'confirm SET — you are in Pr2'}
+      ],
+      note:'Alternative: within 30 seconds of power-on, press SET + ▼ simultaneously.'
+    }
+  ],
+  params:[
+    {code:'Hy',  name_en:'Differential (hysteresis)',          name_el:'Διαφορικό θερμοστάτη',               range:'0.1÷25.5°C',     def:'2.0',   unit:'°C', cat:'Temperature', level:'Pr1'},
+    {code:'LS',  name_en:'Minimum set point',                  name_el:'Ελάχιστη τιμή ρύθμισης',             range:'-50°C÷SET',      def:'-10 / -30', unit:'°C', cat:'Temperature', level:'Pr2'},
+    {code:'US',  name_en:'Maximum set point',                  name_el:'Μέγιστη τιμή ρύθμισης',              range:'SET÷110°C',      def:'20.0',  unit:'°C', cat:'Temperature', level:'Pr2'},
+    {code:'odS', name_en:'Output delay at power-on',           name_el:'Καθυστέρηση εξόδων κατά εκκίνηση',   range:'0÷255 min',      def:'0',     unit:'min',cat:'Compressor',  level:'Pr2'},
+    {code:'AC',  name_en:'Compressor restart delay',           name_el:'Καθυστέρηση επανεκκίνησης συμπιεστή',range:'0÷30 min',       def:'1',     unit:'min',cat:'Compressor',  level:'Pr1'},
+    {code:'Ac1', name_en:'2nd compressor activation delay',    name_el:'Καθυστέρηση 2ου συμπιεστή',          range:'0÷255 sec',      def:'0',     unit:'s',  cat:'Compressor',  level:'Pr2'},
+    {code:'CCt', name_en:'Continuous cycle duration',          name_el:'Διάρκεια συνεχούς κύκλου',            range:'0÷23h 50min',    def:'0.0',   unit:'h',  cat:'Compressor',  level:'Pr2'},
+    {code:'COn', name_en:'Compressor ON time with faulty probe',name_el:'Χρόνος ON συμπιεστή με βλάβη',      range:'0÷255 min',      def:'15',    unit:'min',cat:'Compressor',  level:'Pr2'},
+    {code:'COF', name_en:'Compressor OFF time with faulty probe',name_el:'Χρόνος OFF συμπιεστή με βλάβη',    range:'0÷255 min',      def:'30',    unit:'min',cat:'Compressor',  level:'Pr2'},
+    {code:'cco', name_en:'Compressor activation mode',         name_el:'Τρόπος ενεργοποίησης συμπιεστή',     range:'SE=serial; AL=alternating', def:'SE', unit:'', cat:'Compressor', level:'Pr2'},
+    {code:'EdF', name_en:'Defrost interval method',            name_el:'Μέθοδος διαστήματος απόψυξης',       range:'rtc=clock; in=interval; Sd=smart', def:'in', unit:'', cat:'Defrost', level:'Pr2'},
+    {code:'tdF', name_en:'Defrost type (XLR170 only)',         name_el:'Τύπος απόψυξης (μόνο XLR170)',       range:'rE=electric; in=hot gas; rT=thermostatic', def:'rE', unit:'', cat:'Defrost', level:'Pr2'},
+    {code:'IdF', name_en:'Interval between defrosts',          name_el:'Διάστημα μεταξύ αποψύξεων',          range:'1÷120 h',        def:'8',     unit:'h',  cat:'Defrost',     level:'Pr1'},
+    {code:'MdF', name_en:'Max defrost duration',               name_el:'Μέγιστη διάρκεια απόψυξης',          range:'0÷255 min',      def:'20',    unit:'min',cat:'Defrost',     level:'Pr1'},
+    {code:'dtE', name_en:'End defrost temperature',            name_el:'Θερμοκρασία τέλους απόψυξης',        range:'-50÷110°C',      def:'8.0',   unit:'°C', cat:'Defrost',     level:'Pr2'},
+    {code:'dtS', name_en:'End defrost temp 2nd evaporator',    name_el:'Θερμ. τέλους απόψυξης 2ου εξατμ.',  range:'-50÷110°C',      def:'8.0',   unit:'°C', cat:'Defrost',     level:'Pr2'},
+    {code:'MdS', name_en:'Max defrost duration 2nd evaporator',name_el:'Μέγ. διάρκεια απόψυξης 2ου εξατμ.',range:'0÷255 min',      def:'0',     unit:'min',cat:'Defrost',     level:'Pr2'},
+    {code:'dFd', name_en:'Display during defrost',             name_el:'Ένδειξη κατά την απόψυξη',           range:'rt;it;SEt;dEF;dEG', def:'it', unit:'',  cat:'Defrost',     level:'Pr2'},
+    {code:'dAd', name_en:'Max display delay after defrost',    name_el:'Καθυστέρηση οθόνης μετά απόψυξη',   range:'0÷255 min',      def:'30',    unit:'min',cat:'Defrost',     level:'Pr2'},
+    {code:'Fdt', name_en:'Draining time after defrost',        name_el:'Χρόνος αποστράγγισης μετά απόψυξη', range:'0÷60 min',       def:'0',     unit:'min',cat:'Defrost',     level:'Pr2'},
+    {code:'dPO', name_en:'First defrost after start-up',       name_el:'Πρώτη απόψυξη μετά εκκίνηση',       range:'y=immediately; n=after IdF', def:'n', unit:'', cat:'Defrost', level:'Pr2'},
+    {code:'dAF', name_en:'Defrost delay after continuous cycle',name_el:'Καθυστέρηση απόψυξης μετά συνεχή κύκλο', range:'0÷23h 50min', def:'2.0', unit:'h', cat:'Defrost',   level:'Pr2'},
+    {code:'SdF', name_en:'Smart defrost evaporator threshold', name_el:'Κατώφλι εξατμ. για έξυπνη απόψυξη', range:'-30÷30°C',       def:'0',     unit:'°C', cat:'Defrost',     level:'Pr2'},
+    {code:'dSd', name_en:'Defrost start delay (XLR170)',       name_el:'Καθυστέρηση έναρξης απόψυξης',       range:'0÷99 min',       def:'0',     unit:'min',cat:'Defrost',     level:'Pr2'},
+    {code:'FnC', name_en:'Fan operating mode',                 name_el:'Τρόπος λειτουργίας ανεμιστήρων',     range:'C-n;C-y;O-n;O-y', def:'O-n',  unit:'',   cat:'Fans',        level:'Pr2'},
+    {code:'Fnd', name_en:'Fan delay after defrost',            name_el:'Καθυστέρηση ανεμιστήρα μετά απόψυξη',range:'0÷255 min',     def:'10',    unit:'min',cat:'Fans',        level:'Pr2'},
+    {code:'FSt', name_en:'Fan stop temperature',               name_el:'Θερμοκρασία διακοπής ανεμιστήρα',   range:'-50÷110°C',      def:'2.0',   unit:'°C', cat:'Fans',        level:'Pr2'},
+    {code:'FAP', name_en:'Probe for fan management',           name_el:'Αισθητήρας ελέγχου ανεμιστήρα',     range:'nP;P1;P2;P3',    def:'P2',    unit:'',   cat:'Fans',        level:'Pr2'},
+    {code:'ALC', name_en:'Temperature alarm configuration',    name_el:'Ρύθμιση συναγερμών θερμοκρασίας',   range:'Ab=absolute; rE=relative', def:'rE', unit:'', cat:'Alarms',  level:'Pr2'},
+    {code:'ALU', name_en:'High temperature alarm',             name_el:'Συναγερμός υψηλής θερμοκρασίας',    range:'-50÷110°C',      def:'10.0',  unit:'°C', cat:'Alarms',      level:'Pr1'},
+    {code:'ALL', name_en:'Low temperature alarm',              name_el:'Συναγερμός χαμηλής θερμοκρασίας',   range:'-50÷110°C',      def:'10.0',  unit:'°C', cat:'Alarms',      level:'Pr1'},
+    {code:'AFH', name_en:'Alarm / fan differential',           name_el:'Διαφορικό συναγερμού / ανεμιστήρα', range:'0.1÷25.5°C',     def:'2.0',   unit:'°C', cat:'Alarms',      level:'Pr2'},
+    {code:'ALd', name_en:'Alarm delay',                        name_el:'Καθυστέρηση συναγερμού',             range:'0÷255 min',      def:'15',    unit:'min',cat:'Alarms',      level:'Pr2'},
+    {code:'dAO', name_en:'Alarm delay at power-on',            name_el:'Καθυστέρηση συναγερμού κατά εκκίνηση', range:'0÷23h 50min', def:'1.3',   unit:'h',  cat:'Alarms',      level:'Pr2'},
+    {code:'EdA', name_en:'Alarm delay after defrost end',      name_el:'Καθυστέρηση συναγερμού μετά απόψυξη', range:'0÷255 min',    def:'30',    unit:'min',cat:'Alarms',      level:'Pr2'},
+    {code:'dot', name_en:'Alarm delay after door close',       name_el:'Καθυστέρηση συναγερμού μετά κλείσιμο πόρτας', range:'0÷255 min', def:'15', unit:'min', cat:'Alarms',   level:'Pr2'},
+    {code:'dOA', name_en:'Door open alarm delay',              name_el:'Καθυστέρηση συναγερμού ανοιχτής πόρτας', range:'0÷255 min', def:'15',    unit:'min',cat:'Alarms',      level:'Pr2'},
+    {code:'CF',  name_en:'Temperature unit',                   name_el:'Μονάδα θερμοκρασίας',                range:'°C or °F',       def:'°C',    unit:'',   cat:'Display',     level:'Pr2'},
+    {code:'rES', name_en:'Resolution decimal point',           name_el:'Ανάλυση δεκαδικού ψηφίου',           range:'in=1°C; de=0.1°C', def:'dE',  unit:'',   cat:'Display',     level:'Pr1'},
+    {code:'Lod', name_en:'Display probe selection',            name_el:'Επιλογή αισθητήρα οθόνης',           range:'P1;P2;P3;1r2',   def:'P1',    unit:'',   cat:'Display',     level:'Pr2'},
+    {code:'I2F', name_en:'Digital input function',             name_el:'Λειτουργία ψηφιακής εισόδου',        range:'EAL;bAL;PAL;dFr;AUS;ES;onF;HdF', def:'EAL', unit:'', cat:'Digital Input', level:'Pr2'},
+    {code:'I1P', name_en:'Door switch polarity',               name_el:'Πολικότητα διακόπτη πόρτας',         range:'CL=close; OP=open', def:'CL',  unit:'',   cat:'Digital Input',level:'Pr2'},
+    {code:'oA1', name_en:'Auxiliary relay configuration',      name_el:'Ρύθμιση βοηθητικού ρελέ',            range:'dEF;ALr;FAn;LiG;AUS;onF;dF2;cP2', def:'AUS', unit:'', cat:'General', level:'Pr2'},
+    {code:'Adr', name_en:'RS485 serial address',               name_el:'Διεύθυνση σειριακής RS485',           range:'1÷247',          def:'1',     unit:'',   cat:'General',     level:'Pr2'},
+    {code:'PbC', name_en:'Probe type',                         name_el:'Τύπος αισθητήρα',                    range:'ntc; Ptc',        def:'ntc',   unit:'',   cat:'General',     level:'Pr2'},
+    {code:'CH',  name_en:'Operation mode (XLR130 only)',       name_el:'Τρόπος λειτουργίας (μόνο XLR130)',   range:'CL=cooling; Ht=heating', def:'CL', unit:'', cat:'General',   level:'Pr2'},
+  ],
+  alarms:[
+    {code:'P1',  desc_en:'Room sensor fault',              desc_el:'Βλάβη αισθητήρα θαλάμου',        cause:'Open/short on probe 1',                  fix:'Check NTC/PTC wiring. Compressor follows COn/COF.'},
+    {code:'P2',  desc_en:'Evaporator sensor fault',        desc_el:'Βλάβη αισθητήρα εξατμιστή',      cause:'Open/short on probe 2',                  fix:'Check probe 2 wiring. No output change.'},
+    {code:'P3',  desc_en:'Auxiliary sensor fault',         desc_el:'Βλάβη βοηθητικού αισθητήρα',     cause:'Open/short on probe 3',                  fix:'Check probe 3 wiring.'},
+    {code:'HA',  desc_en:'High temperature alarm',         desc_el:'Συναγερμός υψηλής θερμοκρασίας', cause:'Temperature exceeded ALU threshold',       fix:'Check door seals, refrigerant charge, condenser.'},
+    {code:'LA',  desc_en:'Low temperature alarm',          desc_el:'Συναγερμός χαμηλής θερμοκρασίας',cause:'Temperature below ALL threshold',          fix:'Check defrost frequency and thermostat wiring.'},
+    {code:'EE',  desc_en:'Memory / EEPROM error',          desc_el:'Σφάλμα μνήμης EEPROM',            cause:'Memory data loss or corruption',           fix:'Press any key to reset. Verify all parameters. Restart.'},
+    {code:'dA',  desc_en:'Door open alarm',                desc_el:'Συναγερμός ανοιχτής πόρτας',      cause:'Door switch active beyond doA delay',      fix:'Check door switch wiring and door seal.'},
+    {code:'EAL', desc_en:'External alarm',                 desc_el:'Εξωτερικός συναγερμός',           cause:'Digital input activated (I2F=EAL)',        fix:'Check external alarm source. Outputs unchanged.'},
+    {code:'BAL', desc_en:'Serious external alarm',         desc_el:'Σοβαρός εξωτερικός συναγερμός',   cause:'Digital input activated (I2F=bAL)',        fix:'All relay outputs switch OFF.'},
+    {code:'PAL', desc_en:'Pressure switch alarm',          desc_el:'Συναγερμός πρεσσοστάτη',          cause:'Pressure switch activated nPS times in did interval', fix:'All outputs OFF. Switch unit OFF then ON to restart.'},
+    {code:'rtc', desc_en:'Real time clock alarm',          desc_el:'Συναγερμός ρολογιού',             cause:'RTC battery or clock fault',              fix:'Defrost follows IdF interval. Check clock battery.'},
+  ]
+},
+
+// ── 3. ELIWELL EWRC 300/500/5000 NT ──────────────────────────────────────
+{
+  id:'ewrc', brand:'Eliwell', model:'EWRC 300/500/5000 NT', color:'#00cc88',
+  desc:'Multi-function electronic controller for refrigeration. NTC probes. Multiple models covering cold rooms and showcases. Manual code 9MA10258.',
+  app:'Cold rooms, showcases, refrigeration cabinets',
+  sensor:'NTC',
+  access:[
+    {
+      level:'User level — USfnS',
+      password:'PA1 = 0 (default)',
+      steps:[
+        {t:'Press and hold', key:'SET', note:'for 5 seconds'},
+        {t:'Display shows first user parameter'},
+        {t:'Use', key:'▲ / ▼', note:'to scroll, SET to edit'},
+        {t:'Exit: hold', key:'SET', note:'5 seconds or timeout'}
+      ],
+      note:'PA1 is the user-level password. Default is 0. Can be changed by installer.'
+    },
+    {
+      level:'Installer level — inS',
+      password:'PA2 = 15 (default)',
+      steps:[
+        {t:'Press and hold', key:'SET + ▲', note:'simultaneously for 5 seconds'},
+        {t:'"PAS" prompt appears on display'},
+        {t:'Enter password using', key:'▲ / ▼', note:'confirm with SET'},
+        {t:'Default installer password:', key:'15'},
+        {t:'You are now in the installer menu'}
+      ],
+      note:'Change PA2 at commissioning to protect installer settings.'
+    },
+    {
+      level:'HACCP alarm clear',
+      password:'PA3 = 0 (default)',
+      steps:[
+        {t:'Enter the Functions menu'},
+        {t:'Select HACCP clear option'},
+        {t:'Enter password:', key:'PA3 = 0', note:'(default)'}
+      ],
+      note:'PA3 is used only to clear HACCP alarm records from memory.'
+    },
+    {
+      level:'Keypad lock (LOC parameter)',
+      password:'—',
+      steps:[
+        {t:'Set parameter', key:'LOC = n', note:'to lock (n=locked, y=unlocked)'},
+        {t:'Found in display parameters (dtS) section'}
+      ],
+      note:''
+    }
+  ],
+  params:[
+    {code:'PA1', name_en:'User level password',            name_el:'Κωδικός χρήστη',                     range:'0÷255',          def:'0',     unit:'',   cat:'Security',    level:'USfnS'},
+    {code:'PA2', name_en:'Installer level password',       name_el:'Κωδικός τεχνικού',                   range:'0÷255',          def:'15',    unit:'',   cat:'Security',    level:'inS'},
+    {code:'PA3', name_en:'HACCP clear access code',        name_el:'Κωδικός διαγραφής HACCP',            range:'0÷255',          def:'0',     unit:'',   cat:'Security',    level:'inS'},
+    {code:'LOC', name_en:'Keypad lock',                    name_el:'Κλείδωμα πληκτρολογίου',             range:'n=locked; y=unlocked', def:'n', unit:'', cat:'Display',     level:'USfnS'},
+    {code:'CA1', name_en:'Probe 1 calibration offset',     name_el:'Βαθμονόμηση αισθητήρα 1',            range:'-30÷30°C',       def:'0.0',   unit:'°C', cat:'Temperature', level:'USfnS'},
+    {code:'CA2', name_en:'Probe 2 calibration offset',     name_el:'Βαθμονόμηση αισθητήρα 2',            range:'-30÷30°C',       def:'0.0',   unit:'°C', cat:'Temperature', level:'USfnS'},
+    {code:'CA3', name_en:'Probe 3 calibration offset',     name_el:'Βαθμονόμηση αισθητήρα 3',            range:'-30÷30°C',       def:'0.0',   unit:'°C', cat:'Temperature', level:'inS'},
+    {code:'ndt', name_en:'Display probe selection',        name_el:'Επιλογή αισθητήρα οθόνης',           range:'0=probe1; 1=probe2; 2=probe3', def:'0', unit:'', cat:'Display', level:'USfnS'},
+    {code:'dro', name_en:'Temperature unit °C / °F',       name_el:'Μονάδα θερμοκρασίας',                range:'0=°C; 1=°F',     def:'0',     unit:'',   cat:'Display',     level:'inS'},
+    {code:'ddL', name_en:'Display mode during defrost',    name_el:'Ένδειξη κατά την απόψυξη',           range:'0=probe temp; 1=locked; 2=dEF', def:'1', unit:'', cat:'Defrost', level:'inS'},
+    {code:'Ldd', name_en:'Lock display value during defrost', name_el:'Κλείδωμα ένδειξης κατά απόψυξη', range:'temperature value', def:'—',  unit:'°C', cat:'Defrost',     level:'inS'},
+    {code:'LdL', name_en:'Min displayable temperature',    name_el:'Ελάχιστη εμφανιζόμενη θερμοκρασία', range:'-58÷LdH°C',      def:'-40.0', unit:'°C', cat:'Display',     level:'inS'},
+    {code:'HdL', name_en:'Max displayable temperature',    name_el:'Μέγιστη εμφανιζόμενη θερμοκρασία',  range:'LdL÷302°C',      def:'140.0', unit:'°C', cat:'Display',     level:'inS'},
+    {code:'d2d', name_en:'Second probe display mode',      name_el:'Τρόπος εμφάνισης 2ου αισθητήρα',    range:'0=hide; 1=show', def:'0',     unit:'',   cat:'Display',     level:'inS'},
+    {code:'d3d', name_en:'Third probe display mode',       name_el:'Τρόπος εμφάνισης 3ου αισθητήρα',    range:'0=hide; 1=show', def:'0',     unit:'',   cat:'Display',     level:'inS'},
+  ],
+  alarms:[
+    {code:'E0',  desc_en:'EEPROM memory error',            desc_el:'Σφάλμα μνήμης EEPROM',              cause:'Internal memory fault or data corruption',  fix:'Reset to factory defaults or replace controller.'},
+    {code:'E1',  desc_en:'Probe 1 failure',                desc_el:'Βλάβη αισθητήρα 1',                 cause:'Open or short circuit on room NTC sensor',  fix:'Check sensor wiring at terminals. Replace NTC if faulty.'},
+    {code:'E2',  desc_en:'Probe 2 failure',                desc_el:'Βλάβη αισθητήρα 2',                 cause:'Open or short circuit on probe 2',          fix:'Verify wiring. Replace sensor if needed.'},
+    {code:'E3',  desc_en:'Probe 3 failure',                desc_el:'Βλάβη αισθητήρα 3',                 cause:'Open or short circuit on probe 3',          fix:'Check probe 3 wiring.'},
+    {code:'HA',  desc_en:'High temperature alarm',         desc_el:'Συναγερμός υψηλής θερμοκρασίας',    cause:'Temperature exceeded high alarm threshold', fix:'Check refrigerant charge, door seals, condenser.'},
+    {code:'LA',  desc_en:'Low temperature alarm',          desc_el:'Συναγερμός χαμηλής θερμοκρασίας',   cause:'Temperature below low alarm threshold',     fix:'Check defrost settings and heater operation.'},
+  ]
+},
+
+// ── 4. EVCO EVJ506N2 ──────────────────────────────────────────────────────
+{
+  id:'evj506', brand:'Evco', model:'EVJ506N2', color:'#ff8c42',
+  desc:'Temperature & Humidity controller for seasoning chambers. 2.8" touch display. 6 configurable relay outputs. RTC, HACCP logging, BLE (EVconnect APP), ModBUS RS485.',
+  app:'Seasoning chambers, curing rooms',
+  sensor:'NTC cabinet probe + EVHTP500 humidity probe',
+  access:[
+    {
+      level:'Level 1 parameters — user',
+      password:'PS1 = 1',
+      steps:[
+        {t:'Touch and hold', key:'MENU', note:'for 2 seconds'},
+        {t:'Select', key:'Service → Parameters'},
+        {t:'Enter password:', key:'1', note:'(PS1 default)'},
+        {t:'Confirm with', key:'SET'}
+      ],
+      note:'PS1 gives access to level 1 parameters only.'
+    },
+    {
+      level:'Full access — all parameters',
+      password:'PAS = -19',
+      steps:[
+        {t:'Touch and hold', key:'MENU', note:'for 2 seconds'},
+        {t:'Select', key:'Service → Parameters'},
+        {t:'Enter password:', key:'-19', note:'(PAS default, can be negative)'},
+        {t:'Confirm with', key:'SET'}
+      ],
+      note:'PAS=-19 gives access to all parameters including relay output configuration.'
+    },
+    {
+      level:'EVconnect APP — user remote',
+      password:'PA1 = 426',
+      steps:[{t:'Remote access via EVconnect Android APP only', note:''}],
+      note:''
+    },
+    {
+      level:'EVconnect APP — service remote',
+      password:'PA2 = 824',
+      steps:[{t:'Remote service access via EVconnect Android APP only', note:''}],
+      note:''
+    }
+  ],
+  params:[
+    {code:'SET', name_en:'Temperature set point',              name_el:'Σημείο ρύθμισης θερμοκρασίας',       range:'r1÷r2°C',        def:'—',     unit:'°C', cat:'Temperature', level:'—'},
+    {code:'SET2',name_en:'Humidity set point',                 name_el:'Σημείο ρύθμισης υγρασίας',           range:'h1÷h2%rH',       def:'—',     unit:'%rH',cat:'Humidity',    level:'—'},
+    {code:'r0',  name_en:'Cooling differential',               name_el:'Διαφορικό ψύξης',                    range:'0.1÷15°C',       def:'2.0',   unit:'°C', cat:'Temperature', level:'L1'},
+    {code:'r1',  name_en:'Minimum set point',                  name_el:'Ελάχιστη τιμή ρύθμισης',             range:'-30÷r2°C',       def:'0',     unit:'°C', cat:'Temperature', level:'L1'},
+    {code:'r2',  name_en:'Maximum set point',                  name_el:'Μέγιστη τιμή ρύθμισης',              range:'r1÷99°C',        def:'50',    unit:'°C', cat:'Temperature', level:'L1'},
+    {code:'r12', name_en:'Heating differential',               name_el:'Διαφορικό θέρμανσης',                range:'-25÷-0.1°C',     def:'-2.0',  unit:'°C', cat:'Temperature', level:'L1'},
+    {code:'r4',  name_en:'Set point offset during energy saving',name_el:'Μετατόπιση σημείου κατά εξοικονόμηση', range:'0÷99°C',    def:'0',     unit:'°C', cat:'Temperature', level:'Full'},
+    {code:'r11', name_en:'Neutral zone value',                 name_el:'Τιμή ουδέτερης ζώνης',               range:'0÷10°C',         def:'0',     unit:'°C', cat:'Temperature', level:'Full'},
+    {code:'r13', name_en:'Heating duty cycle',                 name_el:'Κύκλος εργασίας θέρμανσης',          range:'0÷60 s',         def:'60',    unit:'s',  cat:'Temperature', level:'Full'},
+    {code:'r14', name_en:'Temperature priority over dehumidify',name_el:'Προτεραιότητα θερμ. έναντι αφύγρανσης', range:'0=none;1=heat;2=both;3=cool', def:'0', unit:'', cat:'Temperature', level:'Full'},
+    {code:'C0',  name_en:'Compressor start delay after power-on',name_el:'Καθυστέρηση εκκίνησης συμπιεστή', range:'0÷240 min',      def:'0',     unit:'min',cat:'Compressor',  level:'Full'},
+    {code:'C2',  name_en:'Compressor minimum off time',        name_el:'Ελάχιστος χρόνος παύσης συμπιεστή', range:'0÷240 min',      def:'3',     unit:'min',cat:'Compressor',  level:'Full'},
+    {code:'C3',  name_en:'Compressor minimum on time',         name_el:'Ελάχιστος χρόνος λειτουργίας συμπιεστή', range:'0÷240 s',  def:'0',     unit:'s',  cat:'Compressor',  level:'Full'},
+    {code:'C4',  name_en:'Compressor OFF time during probe alarm', name_el:'Παύση συμπιεστή κατά βλάβη αισθητήρα', range:'0÷240 min', def:'10', unit:'min',cat:'Compressor',  level:'Full'},
+    {code:'C5',  name_en:'Compressor ON time during probe alarm', name_el:'Λειτουργία συμπιεστή κατά βλάβη', range:'0÷240 min',     def:'10',    unit:'min',cat:'Compressor',  level:'Full'},
+    {code:'C6',  name_en:'Condenser overheat warning threshold',name_el:'Κατώφλι προειδοποίησης υπερθέρμ. συμπυκνωτή', range:'0÷199°C', def:'80', unit:'°C', cat:'Compressor', level:'Full'},
+    {code:'C7',  name_en:'Condenser shutdown alarm threshold', name_el:'Κατώφλι παύσης λόγω συμπυκνωτή',    range:'0÷199°C',        def:'90',    unit:'°C', cat:'Compressor',  level:'Full'},
+    {code:'C8',  name_en:'Compressor shutdown alarm delay',    name_el:'Καθυστέρηση παύσης συμπιεστή',       range:'0÷15 min',       def:'0',     unit:'min',cat:'Compressor',  level:'Full'},
+    {code:'C11', name_en:'Compressor 2 ON delay from compressor 1', name_el:'Καθυστέρηση 2ου συμπιεστή', range:'0÷240 s',          def:'10',    unit:'s',  cat:'Compressor',  level:'Full'},
+    {code:'d0',  name_en:'Defrost interval time',              name_el:'Διάστημα απόψυξης',                  range:'0÷99h (0=manual)',def:'0',    unit:'h',  cat:'Defrost',     level:'L1'},
+    {code:'d1',  name_en:'Defrost type',                       name_el:'Τύπος απόψυξης',                     range:'0=electric; 1=hot gas; 2=stop compressor', def:'0', unit:'', cat:'Defrost', level:'Full'},
+    {code:'d2',  name_en:'End defrost temperature',            name_el:'Θερμοκρασία τέλους απόψυξης',        range:'-99÷99°C',       def:'8',     unit:'°C', cat:'Defrost',     level:'L1'},
+    {code:'d3',  name_en:'Max defrost duration',               name_el:'Μέγιστη διάρκεια απόψυξης',          range:'0÷99 min',       def:'30',    unit:'min',cat:'Defrost',     level:'L1'},
+    {code:'d4',  name_en:'Defrost at power-on',                name_el:'Απόψυξη κατά εκκίνηση',              range:'0=no; 1=power-on; 2=post-overcooling', def:'0', unit:'', cat:'Defrost', level:'Full'},
+    {code:'d5',  name_en:'Defrost delay after power-on',       name_el:'Καθυστέρηση απόψυξης μετά εκκίνηση',range:'0÷99 min',       def:'0',     unit:'min',cat:'Defrost',     level:'Full'},
+    {code:'d6',  name_en:'Display during defrost',             name_el:'Ένδειξη κατά την απόψυξη',           range:'0=value;1=locked;2=label', def:'0', unit:'', cat:'Defrost', level:'Full'},
+    {code:'d7',  name_en:'Dripping time after defrost',        name_el:'Χρόνος αποστράγγισης',               range:'0÷15 min',       def:'0',     unit:'min',cat:'Defrost',     level:'Full'},
+    {code:'d15', name_en:'Compressor on time before hot gas defrost', name_el:'Χρόνος ON πριν θερμό αέριο', range:'0÷99 min',       def:'0',     unit:'min',cat:'Defrost',     level:'Full'},
+    {code:'F0',  name_en:'Evaporator fan mode',                name_el:'Τρόπος λειτουργίας ανεμιστήρα εξατμ.',range:'0=cycling;1=always;2=with comp;3=temp', def:'1', unit:'', cat:'Fans', level:'Full'},
+    {code:'F1',  name_en:'Fan stop temperature (high)',        name_el:'Θερμοκρασία διακοπής ανεμιστήρα',   range:'-99÷99°C',       def:'99',    unit:'°C', cat:'Fans',        level:'Full'},
+    {code:'F2',  name_en:'Fan mode during defrost',            name_el:'Ανεμιστήρας κατά απόψυξη',           range:'0=off;1=on;2=per F0', def:'0', unit:'',  cat:'Fans',        level:'Full'},
+    {code:'F3',  name_en:'Fan off time after dripping',        name_el:'Χρόνος OFF ανεμιστήρα μετά αποστράγγιση', range:'0÷15 min', def:'0',   unit:'min',cat:'Fans',        level:'Full'},
+    {code:'rd0', name_en:'De-humidify differential',           name_el:'Διαφορικό αφύγρανσης',               range:'1÷25%rH',        def:'3',     unit:'%rH',cat:'Humidity',    level:'L1'},
+    {code:'rd1', name_en:'De-humidify neutral zone',           name_el:'Ουδέτερη ζώνη αφύγρανσης',           range:'0÷10%rH',        def:'0',     unit:'%rH',cat:'Humidity',    level:'Full'},
+    {code:'rd4', name_en:'De-humidify with compressor',        name_el:'Αφύγρανση με συμπιεστή',             range:'0=no;1=compressor;2=comp+heat', def:'1', unit:'', cat:'Humidity', level:'Full'},
+    {code:'rh0', name_en:'Humidify differential',              name_el:'Διαφορικό ύγρανσης',                 range:'-25÷-1%rH',      def:'-3',    unit:'%rH',cat:'Humidity',    level:'L1'},
+    {code:'rh1', name_en:'Humidify neutral zone',              name_el:'Ουδέτερη ζώνη ύγρανσης',             range:'0÷10%rH',        def:'0',     unit:'%rH',cat:'Humidity',    level:'Full'},
+    {code:'h1',  name_en:'Minimum humidity set point',         name_el:'Ελάχιστο σημείο ρύθμισης υγρασίας', range:'0÷h2%rH',        def:'10',    unit:'%rH',cat:'Humidity',    level:'Full'},
+    {code:'h2',  name_en:'Maximum humidity set point',         name_el:'Μέγιστο σημείο ρύθμισης υγρασίας',  range:'h1÷100%rH',      def:'95',    unit:'%rH',cat:'Humidity',    level:'Full'},
+    {code:'A1',  name_en:'Low temperature alarm threshold',    name_el:'Κατώφλι συναγερμού χαμηλής θερμ.',  range:'-99÷99°C',       def:'0',     unit:'°C', cat:'Alarms',      level:'Full'},
+    {code:'A2',  name_en:'Low temp alarm type',                name_el:'Τύπος συναγερμού χαμηλής θερμ.',    range:'0=off;1=relative;2=absolute', def:'2', unit:'', cat:'Alarms', level:'Full'},
+    {code:'A4',  name_en:'High temperature alarm threshold',   name_el:'Κατώφλι συναγερμού υψηλής θερμ.',   range:'-99÷99°C',       def:'50',    unit:'°C', cat:'Alarms',      level:'Full'},
+    {code:'A5',  name_en:'High temp alarm type',               name_el:'Τύπος συναγερμού υψηλής θερμ.',     range:'0=off;1=relative;2=absolute', def:'2', unit:'', cat:'Alarms', level:'Full'},
+    {code:'A6',  name_en:'High temp alarm delay after power-on',name_el:'Καθυστέρηση συναγερμού μετά εκκίνηση', range:'0÷240 min', def:'120',   unit:'min',cat:'Alarms',      level:'Full'},
+    {code:'A7',  name_en:'Temperature alarm delay',            name_el:'Καθυστέρηση συναγερμού θερμοκρασίας',range:'0÷240 min',     def:'15',    unit:'min',cat:'Alarms',      level:'Full'},
+    {code:'A8',  name_en:'Alarm delay after defrost',          name_el:'Καθυστέρηση συναγερμού μετά απόψυξη',range:'0÷240 min',     def:'15',    unit:'min',cat:'Alarms',      level:'Full'},
+    {code:'A9',  name_en:'Alarm delay after door closing',     name_el:'Καθυστέρηση συναγερμού μετά πόρτα', range:'0÷240 min',     def:'15',    unit:'min',cat:'Alarms',      level:'Full'},
+    {code:'AH1', name_en:'Low humidity alarm (relative to SET2)', name_el:'Συναγερμός χαμηλής υγρασίας',   range:'0÷100%rH',       def:'50',    unit:'%rH',cat:'Alarms',      level:'Full'},
+    {code:'AH4', name_en:'High humidity alarm (relative to SET2)',name_el:'Συναγερμός υψηλής υγρασίας',    range:'0÷100%rH',       def:'50',    unit:'%rH',cat:'Alarms',      level:'Full'},
+    {code:'AH7', name_en:'Humidity alarm delay',               name_el:'Καθυστέρηση συναγερμού υγρασίας',  range:'0÷240 min',      def:'30',    unit:'min',cat:'Alarms',      level:'Full'},
+    {code:'PAS', name_en:'Full access password',               name_el:'Κωδικός πλήρους πρόσβασης',         range:'-99÷999',        def:'-19',   unit:'',   cat:'Security',    level:'Full'},
+    {code:'PS1', name_en:'Level 1 password',                   name_el:'Κωδικός επιπέδου 1',                range:'-99÷999',        def:'1',     unit:'',   cat:'Security',    level:'Full'},
+    {code:'PA1', name_en:'Evlink user password',               name_el:'Κωδικός χρήστη Evlink',             range:'-99÷999',        def:'426',   unit:'',   cat:'Security',    level:'Full'},
+    {code:'PA2', name_en:'Evlink service password',            name_el:'Κωδικός service Evlink',             range:'-99÷999',        def:'824',   unit:'',   cat:'Security',    level:'Full'},
+    {code:'BLE', name_en:'Evlink presence (0=Modbus enabled)', name_el:'Παρουσία Evlink',                   range:'0=no;1=yes',     def:'0',     unit:'',   cat:'General',     level:'Full'},
+    {code:'LA',  name_en:'Modbus address',                     name_el:'Διεύθυνση Modbus',                   range:'1÷247',          def:'247',   unit:'',   cat:'General',     level:'Full'},
+    {code:'Lb',  name_en:'Modbus baud rate',                   name_el:'Ρυθμός Modbus',                      range:'0=2400;1=4800;2=9600;3=19200', def:'3', unit:'', cat:'General', level:'Full'},
+  ],
+  alarms:[
+    {code:'Pr1',  desc_en:'Cabinet probe failure',             desc_el:'Βλάβη αισθητήρα θαλάμου',           cause:'Open or short circuit on NTC cabinet probe', fix:'Check wiring. Compressor follows C4/C5 cycle. Heating suspended.'},
+    {code:'Pr2',  desc_en:'Humidity probe failure',            desc_el:'Βλάβη αισθητήρα υγρασίας',          cause:'EVHTP500 humidity probe disconnected or faulty', fix:'Check EVHTP500 probe connection. Humidity regulation suspended.'},
+    {code:'Pr3',  desc_en:'Probe 3 failure',                   desc_el:'Βλάβη αισθητήρα 3',                 cause:'Third probe fault (evaporator/condenser/aux)', fix:'If evaporator: defrost by time only. If condenser: fan follows compressor.'},
+    {code:'HI T', desc_en:'High temperature alarm',            desc_el:'Συναγερμός υψηλής θερμοκρασίας',    cause:'Temperature exceeded A4 threshold',          fix:'Check A4/A5 settings. Inspect door seal and refrigerant.'},
+    {code:'LO T', desc_en:'Low temperature alarm',             desc_el:'Συναγερμός χαμηλής θερμοκρασίας',   cause:'Temperature below A1 threshold',             fix:'Check A1/A2 settings. Check heater operation.'},
+    {code:'LO H', desc_en:'Low humidity alarm',                desc_el:'Συναγερμός χαμηλής υγρασίας',       cause:'Humidity below AH1 threshold relative to SET2', fix:'Check humidifier and humidity probe EVHTP500.'},
+    {code:'HI H', desc_en:'High humidity alarm',               desc_el:'Συναγερμός υψηλής υγρασίας',        cause:'Humidity exceeded AH4 threshold relative to SET2', fix:'Check de-humidifier operation and condenser.'},
+    {code:'dOP',  desc_en:'Door open alarm',                   desc_el:'Συναγερμός ανοιχτής πόρτας',         cause:'Door switch active beyond i2 delay',         fix:'Check door switch ic1=7/8/9 and door seal.'},
+  ]
+},
+
+// ── 5. EVCO EV3B21 / EV3X21 / EV3B31 ─────────────────────────────────────
+{
+  id:'ev3b21', brand:'Evco', model:'EV3B21 / EV3X21 / EV3B31', color:'#ff8c42',
+  desc:'Touch-key thermostat for medium-temperature refrigeration with energy saving. 75×33mm. 1 relay: 16A (EV3B21/EV3X21) or 30A (EV3B31). NTC or PTC. Greek manual.',
+  app:'Refrigeration showcases, cold rooms — medium temperature',
+  sensor:'NTC (β3435) or PTC (KTY 81-121)',
+  access:[
+    {
+      level:'Parameter configuration',
+      password:'PAS = -19 (default)',
+      steps:[
+        {t:'Touch and hold', key:'SET', note:'for 4 seconds — display shows "PA"'},
+        {t:'Touch', key:'SET'},
+        {t:'Use', key:'▲ / ▼', note:'within 15s to enter password: -19'},
+        {t:'Press', key:'SET', note:'or wait 15s — display shows "SP"'},
+        {t:'Scroll with', key:'▲ / ▼', note:'then SET to edit each parameter'},
+        {t:'Hold', key:'SET', note:'4 seconds to exit (changes saved)'}
+      ],
+      note:'After changing parameters, disconnect and reconnect power supply.'
+    },
+    {
+      level:'Factory reset',
+      password:'149',
+      steps:[
+        {t:'Enter config menu (hold SET 4s) — enter password', key:'149'},
+        {t:'Display shows "dEF" — press', key:'SET'},
+        {t:'Enter', key:'4', note:'and confirm'},
+        {t:'Display shows "- - -" blinking 4s — disconnect power'}
+      ],
+      note:''
+    },
+    {
+      level:'Save custom defaults',
+      password:'161',
+      steps:[
+        {t:'Set parameters, then enter config menu with password', key:'161'},
+        {t:'Display shows "MAP" — follow same steps as factory reset'}
+      ],
+      note:''
+    },
+    {
+      level:'Keyboard auto-lock',
+      password:'—',
+      steps:[
+        {t:'Do not touch any key for', key:'30 seconds'},
+        {t:'Display shows "Loc" 1s — keyboard locks'},
+        {t:'To unlock: touch any key for', key:'1 second', note:'— "UnL" shown'}
+      ],
+      note:''
+    }
+  ],
+  params:[
+    {code:'SP',  name_en:'Set point (operating point)',         name_el:'Σημείο λειτουργίας',                range:'r1÷r2°C',        def:'0.0',   unit:'°C', cat:'Temperature', level:'Config'},
+    {code:'r0',  name_en:'Set point differential',             name_el:'Διαφορικό σημείου λειτουργίας',     range:'0.1÷15°C',       def:'2.0',   unit:'°C', cat:'Temperature', level:'Config'},
+    {code:'r1',  name_en:'Minimum set point',                  name_el:'Ελάχιστη τιμή ρύθμισης',            range:'-99÷r2°C',       def:'-40',   unit:'°C', cat:'Temperature', level:'Config'},
+    {code:'r2',  name_en:'Maximum set point',                  name_el:'Μέγιστη τιμή ρύθμισης',             range:'r1÷99°C',        def:'50.0',  unit:'°C', cat:'Temperature', level:'Config'},
+    {code:'r4',  name_en:'Set point increase during energy saving',name_el:'Αύξηση σημείου κατά εξοικονόμηση', range:'0÷99°C',     def:'0.0',   unit:'°C', cat:'Temperature', level:'Config'},
+    {code:'r5',  name_en:'Heating or cooling mode',            name_el:'Τρόπος θέρμανσης ή ψύξης',          range:'0=cooling; 1=heating', def:'0', unit:'', cat:'Temperature', level:'Config'},
+    {code:'r12', name_en:'Set point differential type',        name_el:'Τύπος διαφορικού σημείου',          range:'0=asymmetric; 1=symmetric', def:'1', unit:'', cat:'Temperature', level:'Config'},
+    {code:'P0',  name_en:'Sensor type',                        name_el:'Τύπος αισθητήρα',                   range:'0=PTC; 1=NTC',   def:'1',     unit:'',   cat:'General',     level:'Config'},
+    {code:'P1',  name_en:'Decimal point display',              name_el:'Εμφάνιση δεκαδικού ψηφίου',         range:'0=no; 1=yes',    def:'1',     unit:'',   cat:'Display',     level:'Config'},
+    {code:'P2',  name_en:'Temperature unit',                   name_el:'Μονάδα θερμοκρασίας',               range:'0=°C; 1=°F',     def:'0',     unit:'',   cat:'Display',     level:'Config'},
+    {code:'P4',  name_en:'Second input function',              name_el:'Λειτουργία δεύτερης εισόδου',       range:'0=digital; 1=evaporator probe; 2=condenser probe', def:'0', unit:'', cat:'General', level:'Config'},
+    {code:'P5',  name_en:'Display during normal operation',    name_el:'Ένδειξη κατά κανονική λειτουργία',  range:'0=room temp; 1=set point; 2=probe2', def:'0', unit:'', cat:'Display', level:'Config'},
+    {code:'P8',  name_en:'Temperature display update delay',   name_el:'Καθυστέρηση ενημέρωσης οθόνης',     range:'0÷250 × 0.1s',   def:'5',     unit:'s',  cat:'Display',     level:'Config'},
+    {code:'CA1', name_en:'Room probe calibration offset',      name_el:'Βαθμονόμηση αισθητήρα θαλάμου',    range:'-25÷25°C',       def:'0.0',   unit:'°C', cat:'Temperature', level:'Config'},
+    {code:'CA2', name_en:'Probe 2 calibration offset',         name_el:'Βαθμονόμηση αισθητήρα 2',           range:'-25÷25°C',       def:'0.0',   unit:'°C', cat:'Temperature', level:'Config'},
+    {code:'C0',  name_en:'Compressor start delay after power-on', name_el:'Καθυστέρηση εκκίνησης συμπιεστή', range:'0÷240 min',   def:'0',     unit:'min',cat:'Compressor',  level:'Config'},
+    {code:'C2',  name_en:'Minimum compressor off time',        name_el:'Ελάχιστος χρόνος παύσης συμπιεστή',range:'0÷240 min',      def:'3',     unit:'min',cat:'Compressor',  level:'Config'},
+    {code:'C3',  name_en:'Minimum compressor on time',         name_el:'Ελάχιστος χρόνος λειτουργίας',      range:'0÷240 s',        def:'0',     unit:'s',  cat:'Compressor',  level:'Config'},
+    {code:'C4',  name_en:'Compressor off during probe fault',  name_el:'Παύση συμπιεστή κατά βλάβη αισθ.',  range:'0÷240 min',      def:'0',     unit:'min',cat:'Compressor',  level:'Config'},
+    {code:'C5',  name_en:'Compressor on during probe fault',   name_el:'Λειτουργία συμπιεστή κατά βλάβη',  range:'0÷240 min',      def:'10',    unit:'min',cat:'Compressor',  level:'Config'},
+    {code:'C6',  name_en:'Condenser overheat alarm (COH)',      name_el:'Συναγερμός υπερθέρμ. συμπυκνωτή',  range:'0÷199°C',        def:'80.0',  unit:'°C', cat:'Compressor',  level:'Config'},
+    {code:'C7',  name_en:'Condenser shutdown alarm (CSd)',      name_el:'Παύση λειτουργίας λόγω συμπυκνωτή',range:'0÷199°C',        def:'90.0',  unit:'°C', cat:'Compressor',  level:'Config'},
+    {code:'C8',  name_en:'Compressor shutdown delay (CSd)',     name_el:'Καθυστέρηση παύσης συμπιεστή',     range:'0÷15 min',       def:'1',     unit:'min',cat:'Compressor',  level:'Config'},
+    {code:'d0',  name_en:'Defrost interval',                   name_el:'Διάστημα απόψυξης',                 range:'0÷99h (0=manual)',def:'8',    unit:'h',  cat:'Defrost',     level:'Config'},
+    {code:'d2',  name_en:'End defrost temperature',            name_el:'Θερμοκρασία τέλους απόψυξης',       range:'-99÷99°C',       def:'2.0',   unit:'°C', cat:'Defrost',     level:'Config'},
+    {code:'d3',  name_en:'Defrost max duration',               name_el:'Μέγιστη διάρκεια απόψυξης',         range:'0÷99 min',       def:'30',    unit:'min',cat:'Defrost',     level:'Config'},
+    {code:'d4',  name_en:'Defrost at power-on',                name_el:'Απόψυξη κατά εκκίνηση',             range:'0=no; 1=yes',    def:'0',     unit:'',   cat:'Defrost',     level:'Config'},
+    {code:'d5',  name_en:'Defrost start delay after power-on', name_el:'Καθυστέρηση απόψυξης μετά εκκίνηση',range:'0÷99 min',      def:'0',     unit:'min',cat:'Defrost',     level:'Config'},
+    {code:'d6',  name_en:'Display during defrost',             name_el:'Ένδειξη κατά απόψυξη',              range:'0=room; 1=locked; 2=dEF', def:'1', unit:'', cat:'Defrost', level:'Config'},
+    {code:'d7',  name_en:'Draining time after defrost',        name_el:'Χρόνος αποστράγγισης',              range:'0÷15 min',       def:'2',     unit:'min',cat:'Defrost',     level:'Config'},
+    {code:'d8',  name_en:'Defrost activation method',          name_el:'Μέθοδος ενεργοποίησης απόψυξης',   range:'0=time;1=compressor;2=temp;3=adaptive', def:'0', unit:'', cat:'Defrost', level:'Config'},
+    {code:'d9',  name_en:'Evap temp threshold for defrost pause', name_el:'Κατώφλι θερμ. εξατμ. για παύση απόψυξης', range:'-99÷99°C', def:'0.0', unit:'°C', cat:'Defrost', level:'Config'},
+    {code:'d11', name_en:'Disable defrost timeout alarm (dFd)',  name_el:'Απενεργοποίηση συναγερμού λήξης απόψυξης', range:'0=no; 1=yes', def:'0', unit:'', cat:'Defrost', level:'Config'},
+    {code:'d18', name_en:'Defrost interval — adaptive mode',   name_el:'Διάστημα απόψυξης — προσαρμοστική', range:'0÷999 min',      def:'40',    unit:'min',cat:'Defrost',     level:'Config'},
+    {code:'d19', name_en:'Evap temp for defrost start — adaptive', name_el:'Θερμ. εξατμ. για έναρξη απόψυξης', range:'0÷40°C',    def:'3.0',   unit:'°C', cat:'Defrost',     level:'Config'},
+    {code:'d20', name_en:'Min compressor time for defrost — adaptive', name_el:'Ελάχ. χρόνος συμπιεστή για απόψυξη', range:'0÷999 min', def:'180', unit:'min', cat:'Defrost', level:'Config'},
+    {code:'d22', name_en:'Evap temp to pause defrost counter — adaptive', name_el:'Θερμ. εξατμ. για παύση μετρητή', range:'0÷19.9°C', def:'2.0', unit:'°C', cat:'Defrost', level:'Config'},
+    {code:'A1',  name_en:'Low temp alarm threshold (relative to SP)',  name_el:'Κατώφλι χαμηλής θερμ. (σχετικό)',  range:'0÷99°C', def:'10.0',  unit:'°C', cat:'Alarms',      level:'Config'},
+    {code:'A4',  name_en:'High temp alarm threshold (relative to SP)', name_el:'Κατώφλι υψηλής θερμ. (σχετικό)',   range:'0÷99°C', def:'10.0',  unit:'°C', cat:'Alarms',      level:'Config'},
+    {code:'A6',  name_en:'High temp alarm delay after power-on',  name_el:'Καθυστέρηση συναγερμού μετά εκκίνηση', range:'0÷99×10min', def:'12', unit:'min', cat:'Alarms',    level:'Config'},
+    {code:'A7',  name_en:'Temperature alarm delay',            name_el:'Καθυστέρηση συναγερμού θερμοκρασίας',range:'0÷240 min',     def:'15',    unit:'min',cat:'Alarms',      level:'Config'},
+    {code:'A11', name_en:'Temperature alarm differential',     name_el:'Διαφορικό συναγερμού θερμοκρασίας', range:'0.1÷15°C',       def:'2.0',   unit:'°C', cat:'Alarms',      level:'Config'},
+    {code:'i0',  name_en:'Digital input function',             name_el:'Λειτουργία ψηφιακής εισόδου',       range:'0=none;1=door;2=energy save;3=alarm;4=pressure', def:'1', unit:'', cat:'Digital Input', level:'Config'},
+    {code:'i1',  name_en:'Digital input contact type',         name_el:'Τύπος επαφής ψηφιακής εισόδου',     range:'0=NO; 1=NC',     def:'0',     unit:'',   cat:'Digital Input',level:'Config'},
+    {code:'i2',  name_en:'Door alarm delay',                   name_el:'Καθυστέρηση συναγερμού πόρτας',     range:'-1÷120 min',     def:'30',    unit:'min',cat:'Digital Input',level:'Config'},
+    {code:'i3',  name_en:'Max compressor effect from door open', name_el:'Μέγ. διάρκεια επίδρασης πόρτας στον συμπιεστή', range:'-1÷120 min', def:'15', unit:'min', cat:'Digital Input', level:'Config'},
+    {code:'i10', name_en:'Delay for energy saving from door inactivity', name_el:'Καθυστέρηση εξοικονόμησης λόγω πόρτας', range:'0÷999 min', def:'0', unit:'min', cat:'Digital Input', level:'Config'},
+    {code:'HE2', name_en:'Max energy saving duration',         name_el:'Μέγ. διάρκεια εξοικονόμησης ενέργειας', range:'0÷999 min', def:'0',    unit:'min',cat:'General',     level:'Config'},
+    {code:'HE3', name_en:'Low-power mode inactivity timeout',  name_el:'Χρόνος αδράνειας χαμηλής κατανάλωσης', range:'0÷240 min', def:'2',    unit:'min',cat:'General',     level:'Config'},
+    {code:'POF', name_en:'ON/OFF key enable',                  name_el:'Ενεργοποίηση πλήκτρου ON/OFF',      range:'0=no; 1=yes',    def:'1',     unit:'',   cat:'General',     level:'Config'},
+    {code:'PAS', name_en:'Configuration access password',      name_el:'Κωδικός πρόσβασης ρύθμισης',        range:'-99÷999',        def:'-19',   unit:'',   cat:'Security',    level:'Config'},
+  ],
+  alarms:[
+    {code:'AL',  desc_en:'Low temperature alarm',              desc_el:'Συναγερμός χαμηλής θερμοκρασίας',   cause:'Temperature below SP - A1',                 fix:'Check room temperature. See parameter A1. Unit continues operating.'},
+    {code:'AH',  desc_en:'High temperature alarm',             desc_el:'Συναγερμός υψηλής θερμοκρασίας',    cause:'Temperature above SP + A4',                 fix:'Check room temperature. See parameter A4. Unit continues operating.'},
+    {code:'Id',  desc_en:'Door switch alarm',                  desc_el:'Συναγερμός διακόπτη πόρτας',         cause:'Door switch activated — see i0 and i1',     fix:'Check door and door switch wiring.'},
+    {code:'IA',  desc_en:'Multifunction input / pressure switch alarm', desc_el:'Συναγερμός πολλαπλών λειτουργιών', cause:'Multifunction input active — see i0', fix:'Check cause. See i0 and i1 settings.'},
+    {code:'COH', desc_en:'Condenser overheat alarm',           desc_el:'Υπερθέρμανση συμπυκνωτή',            cause:'Condenser temperature exceeded C6',         fix:'Check condenser fan and clean condenser. Unit continues.'},
+    {code:'CSd', desc_en:'Compressor shutdown alarm',          desc_el:'Παύση λειτουργίας συμπιεστή',        cause:'Condenser temperature exceeded C7',         fix:'Switch unit OFF and ON. If still hot: disconnect power, clean condenser.'},
+    {code:'dFd', desc_en:'Defrost timeout alarm',              desc_el:'Συναγερμός λήξης χρόνου απόψυξης',   cause:'Defrost stopped by timeout (max time)',     fix:'Check evaporator probe (d2, d3, d11). Press any key to restore display.'},
+    {code:'Pr1', desc_en:'Room sensor fault',                  desc_el:'Βλάβη αισθητήρα θαλάμου',            cause:'Check sensor type (P0), wiring, temperature', fix:'Compressor follows C4/C5 cycle. Defrost will not start.'},
+    {code:'Pr2', desc_en:'Evaporator/condenser sensor fault',  desc_el:'Βλάβη αισθητήρα στοιχείου/συμπ.',   cause:'Probe 2 open/short circuit',                fix:'If P4=1: defrost on d3 time. If P4=2: condenser alarms disabled.'},
+  ]
+},
+
+// ── 6. AC4020 C/Y/X/S ─────────────────────────────────────────────────────
+{
+  id:'ac4020', brand:'SoEasy', model:'AC4020 C/Y/X/S', color:'#aa55ff',
+  desc:'Multi-model compact controller. Model C: compressor+defrost+fan. Model Y: compressor+defrost. Model X: compressor+defrost. Model S: compressor only. 8-60VDC or 220-240VAC. IP65.',
+  app:'Cold rooms and showcases — multiple output configurations',
+  sensor:'NTC (3 probe inputs)',
+  access:[
+    {
+      level:'F-class parameters (limited user access)',
+      password:'PS = 22 (default)',
+      steps:[
+        {t:'Press and hold', key:'SET', note:'for 3 seconds — "PS" flashes'},
+        {t:'Press', key:'SET', note:'to switch between menu and value'},
+        {t:'Use', key:'▲ / ▼', note:'to select menu item or value'},
+        {t:'Without correct password:', note:'only F-class parameters accessible'},
+        {t:'Exit: hold', key:'SET', note:'3 seconds to save and exit'}
+      ],
+      note:'If no button pressed for 60 seconds, exits without saving.'
+    },
+    {
+      level:'Full parameter access (C + F class)',
+      password:'PS = 22 (default, range 0–200)',
+      steps:[
+        {t:'Press and hold', key:'SET', note:'3 seconds — "PS" flashes'},
+        {t:'Enter password:', key:'22', note:'(default PS value) using ▲ / ▼'},
+        {t:'Confirm with', key:'SET'},
+        {t:'All C-class and F-class parameters now accessible'},
+        {t:'Save and exit: hold', key:'SET', note:'3 seconds'}
+      ],
+      note:'Change PS to protect settings after commissioning.'
+    },
+    {
+      level:'Restore default parameters',
+      password:'—',
+      steps:[
+        {t:'Power OFF the unit'},
+        {t:'Hold', key:'SET', note:'while applying power — display shows "CF"'},
+        {t:'Release to restore defaults'}
+      ],
+      note:''
+    },
+    {
+      level:'Reset current EZYset',
+      password:'—',
+      steps:[
+        {t:'Power OFF the unit'},
+        {t:'Hold', key:'▲ (UP)', note:'while applying power — display shows "CE"'}
+      ],
+      note:''
+    }
+  ],
+  params:[
+    {code:'PS',  name_en:'Password',                           name_el:'Κωδικός πρόσβασης',                  range:'0÷200',          def:'22',    unit:'',   cat:'Security',    level:'F'},
+    {code:'St',  name_en:'Control temperature (set point)',    name_el:'Τιμή ρύθμισης θερμοκρασίας',         range:'r1÷r2°C',        def:'4',     unit:'°C', cat:'Temperature', level:'F'},
+    {code:'rd',  name_en:'Control differential (hysteresis)',  name_el:'Διαφορικό ελέγχου',                  range:'0÷19°C',         def:'2',     unit:'°C', cat:'Temperature', level:'F'},
+    {code:'r1',  name_en:'Minimum set point allowed to user',  name_el:'Ελάχιστη επιτρεπτή τιμή χρήστη',    range:'-50÷r2°C',       def:'-50',   unit:'°C', cat:'Temperature', level:'C'},
+    {code:'r2',  name_en:'Maximum set point allowed to user',  name_el:'Μέγιστη επιτρεπτή τιμή χρήστη',     range:'r1÷200°C',       def:'90',    unit:'°C', cat:'Temperature', level:'C'},
+    {code:'r3',  name_en:'Operating mode',                     name_el:'Τρόπος λειτουργίας',                 range:'0=direct+defrost; 1=direct; 2=reverse', def:'0', unit:'', cat:'Temperature', level:'C'},
+    {code:'r4',  name_en:'Automatic night-time set point shift',name_el:'Νυχτερινή μετατόπιση σημείου',      range:'-50÷50°C',       def:'3',     unit:'°C', cat:'Temperature', level:'C'},
+    {code:'/2',  name_en:'Measurement stability',              name_el:'Σταθερότητα μέτρησης',               range:'1÷15',           def:'4',     unit:'',   cat:'Display',     level:'C'},
+    {code:'/4',  name_en:'Select probe/input displayed',       name_el:'Επιλογή αισθητήρα οθόνης',           range:'1÷3',            def:'1',     unit:'',   cat:'Display',     level:'F'},
+    {code:'/5',  name_en:'Temperature unit',                   name_el:'Μονάδα θερμοκρασίας',                range:'0=°C; 1=°F',     def:'0',     unit:'',   cat:'Display',     level:'C'},
+    {code:'/6',  name_en:'Disable decimal point',              name_el:'Απενεργοποίηση δεκαδικού',           range:'0=enabled; 1=disabled', def:'0', unit:'', cat:'Display',   level:'C'},
+    {code:'/C1', name_en:'Probe 1 calibration',                name_el:'Βαθμονόμηση αισθητήρα 1',            range:'-50÷50°C',       def:'0',     unit:'°C', cat:'Temperature', level:'F'},
+    {code:'/C2', name_en:'Probe 2 calibration',                name_el:'Βαθμονόμηση αισθητήρα 2',            range:'-50÷50°C',       def:'0',     unit:'°C', cat:'Temperature', level:'F'},
+    {code:'/C3', name_en:'Probe 3 calibration',                name_el:'Βαθμονόμηση αισθητήρα 3',            range:'-50÷50°C',       def:'0',     unit:'°C', cat:'Temperature', level:'F'},
+    {code:'c0',  name_en:'Compressor and fan start delay',     name_el:'Καθυστέρηση εκκίνησης συμπιεστή/ανεμιστήρα', range:'0÷100 min', def:'0', unit:'min', cat:'Compressor', level:'C'},
+    {code:'c1',  name_en:'Min time between compressor starts', name_el:'Ελάχ. χρόνος μεταξύ εκκινήσεων',    range:'0÷100 min',      def:'0',     unit:'min',cat:'Compressor',  level:'C'},
+    {code:'c2',  name_en:'Min compressor off time',            name_el:'Ελάχιστος χρόνος παύσης',            range:'0÷100 min',      def:'0',     unit:'min',cat:'Compressor',  level:'C'},
+    {code:'c3',  name_en:'Min compressor on time',             name_el:'Ελάχιστος χρόνος λειτουργίας',       range:'0÷100 min',      def:'0',     unit:'min',cat:'Compressor',  level:'C'},
+    {code:'c4',  name_en:'Compressor safety duty setting',     name_el:'Ρύθμιση ασφάλειας συμπιεστή',        range:'0÷100 min',      def:'0',     unit:'min',cat:'Compressor',  level:'C'},
+    {code:'cc',  name_en:'Continuous cycle duration',          name_el:'Διάρκεια συνεχούς κύκλου',            range:'0÷15h',          def:'4',     unit:'h',  cat:'Compressor',  level:'C'},
+    {code:'c6',  name_en:'Alarm bypass time after continuous cycle', name_el:'Παράκαμψη συναγερμού μετά κύκλο', range:'0÷15h',      def:'2',     unit:'h',  cat:'Compressor',  level:'C'},
+    {code:'d0',  name_en:'Defrost type',                       name_el:'Τύπος απόψυξης',                     range:'0=heat;1=hot gas;2=heat timed;3=hot gas timed;4=heat+temp', def:'0', unit:'', cat:'Defrost', level:'C'},
+    {code:'dI',  name_en:'Interval between defrosts',          name_el:'Διάστημα μεταξύ αποψύξεων',          range:'0÷199 h/min',    def:'8',     unit:'h',  cat:'Defrost',     level:'F'},
+    {code:'dt',  name_en:'End defrost temperature',            name_el:'Θερμοκρασία τέλους απόψυξης',        range:'-50÷130°C',      def:'4',     unit:'°C', cat:'Defrost',     level:'F'},
+    {code:'dP',  name_en:'Max defrost duration',               name_el:'Μέγιστη διάρκεια απόψυξης',          range:'1÷199 min',      def:'30',    unit:'min',cat:'Defrost',     level:'F'},
+    {code:'d4',  name_en:'Defrost at power-on',                name_el:'Απόψυξη κατά εκκίνηση',              range:'0=no; 1=yes',    def:'0',     unit:'',   cat:'Defrost',     level:'C'},
+    {code:'d5',  name_en:'Defrost delay at start-up',          name_el:'Καθυστέρηση απόψυξης εκκίνησης',     range:'0÷199 min',      def:'0',     unit:'min',cat:'Defrost',     level:'C'},
+    {code:'d6',  name_en:'Display during defrost',             name_el:'Ένδειξη κατά απόψυξη',               range:'0=dF+temp; 1=freeze display', def:'1', unit:'', cat:'Defrost', level:'C'},
+    {code:'dd',  name_en:'Dripping time after defrost',        name_el:'Χρόνος αποστράγγισης',               range:'0÷15 min',       def:'2',     unit:'min',cat:'Defrost',     level:'F'},
+    {code:'d8',  name_en:'Alarm bypass time after defrost',    name_el:'Παράκαμψη συναγερμού μετά απόψυξη',  range:'0÷15h',          def:'1',     unit:'h',  cat:'Defrost',     level:'F'},
+    {code:'d9',  name_en:'Defrost priority over compressor protections', name_el:'Προτεραιότητα απόψυξης έναντι προστασίας', range:'0=respect; 1=ignore', def:'0', unit:'', cat:'Defrost', level:'C'},
+    {code:'dC',  name_en:'Time base for dI/dP',                name_el:'Βάση χρόνου για dI/dP',              range:'0=h/min; 1=min/s', def:'0',   unit:'',   cat:'Defrost',     level:'C'},
+    {code:'F1',  name_en:'Fan shutdown temperature',           name_el:'Θερμοκρασία διακοπής ανεμιστήρα',   range:'-50÷130°C',      def:'5',     unit:'°C', cat:'Fans',        level:'F'},
+    {code:'F2',  name_en:'Fans off when compressor off',       name_el:'Ανεμιστήρες εκτός με συμπιεστή εκτός', range:'0=on; 1=off', def:'1',     unit:'',   cat:'Fans',        level:'C'},
+    {code:'F3',  name_en:'Fan status during defrost',          name_el:'Ανεμιστήρες κατά απόψυξη',           range:'0=on; 1=off',    def:'1',     unit:'',   cat:'Fans',        level:'C'},
+    {code:'Fd',  name_en:'Fan off time for post-dripping',     name_el:'Χρόνος OFF ανεμιστήρα μετά αποστράγγιση', range:'0÷15 min', def:'1',    unit:'min',cat:'Fans',        level:'F'},
+    {code:'A0',  name_en:'Alarm and fan differential',         name_el:'Διαφορικό συναγερμού και ανεμιστήρα',range:'-20÷20°C',       def:'2',     unit:'°C', cat:'Alarms',      level:'C'},
+    {code:'AL',  name_en:'Low temperature alarm',              name_el:'Συναγερμός χαμηλής θερμοκρασίας',   range:'-50÷250°C',      def:'0',     unit:'°C', cat:'Alarms',      level:'F'},
+    {code:'AH',  name_en:'High temperature alarm',             name_el:'Συναγερμός υψηλής θερμοκρασίας',    range:'-50÷250°C',      def:'0',     unit:'°C', cat:'Alarms',      level:'F'},
+    {code:'Ad',  name_en:'Temperature alarm delay',            name_el:'Καθυστέρηση συναγερμού θερμοκρασίας',range:'0÷199 min',     def:'0',     unit:'min',cat:'Alarms',      level:'C'},
+    {code:'A4',  name_en:'Digital input configuration',        name_el:'Ρύθμιση ψηφιακής εισόδου',          range:'0=off;1=ext alarm;2=enable defrost;3=start defrost;4=curtain;5=remote ON/OFF;6÷8=AUX;9=direct/reverse;10=condenser;11=product', def:'0', unit:'', cat:'Digital Input', level:'C'},
+    {code:'A7',  name_en:'External alarm detection delay',     name_el:'Καθυστέρηση εξωτερικού συναγερμού', range:'0÷199 min',      def:'0',     unit:'min',cat:'Digital Input',level:'C'},
+    {code:'Ac',  name_en:'High condenser temperature alarm',   name_el:'Συναγερμός υψηλής θερμ. συμπυκνωτή',range:'-50÷250°C',     def:'70',    unit:'°C', cat:'Alarms',      level:'C'},
+    {code:'AE',  name_en:'Condenser alarm differential',       name_el:'Διαφορικό συναγερμού συμπυκνωτή',   range:'0.1÷20°C',       def:'5',     unit:'°C', cat:'Alarms',      level:'C'},
+    {code:'Acd', name_en:'Condenser alarm delay',              name_el:'Καθυστέρηση συναγερμού συμπυκνωτή', range:'0÷250 min',      def:'0',     unit:'min',cat:'Alarms',      level:'C'},
+    {code:'H0',  name_en:'Serial address',                     name_el:'Διεύθυνση σειριακής',                range:'0÷207',          def:'1',     unit:'',   cat:'General',     level:'C'},
+    {code:'H1',  name_en:'AUX output configuration',           name_el:'Ρύθμιση βοηθητικής εξόδου',         range:'0=none;1=alarm NC;2=alarm NO;3=aux;4=light door;5=light button', def:'0', unit:'', cat:'General', level:'C'},
+    {code:'H2',  name_en:'Keypad enable',                      name_el:'Ενεργοποίηση πληκτρολογίου',         range:'0=disabled;1=enabled;2=enabled except ON/OFF', def:'1', unit:'', cat:'General', level:'C'},
+    {code:'H4',  name_en:'Disable buzzer alarm',               name_el:'Απενεργοποίηση βομβητή',             range:'0=buzzer on; 1=buzzer off', def:'0', unit:'', cat:'General', level:'C'},
+    {code:'H7',  name_en:'Relay output configuration',         name_el:'Ρύθμιση εξόδων ρελέ',               range:'0=comp+def+fan;1=comp+def+aux;2=comp+fan+aux;3=comp+def;4=comp+fan;5=comp+aux;6=comp', def:'0', unit:'', cat:'General', level:'C'},
+  ],
+  alarms:[
+    {code:'E0',  desc_en:'Probe 1 error',                      desc_el:'Σφάλμα αισθητήρα 1',                cause:'Probe 1 open or short circuit',              fix:'Check probe 1 wiring. Buzzer and alarm relay activate.'},
+    {code:'E1',  desc_en:'Probe 2 error',                      desc_el:'Σφάλμα αισθητήρα 2',                cause:'Probe 2 fault',                              fix:'Check probe 2 wiring. Alarm LED on, auto-reset.'},
+    {code:'E2',  desc_en:'Probe 3 error',                      desc_el:'Σφάλμα αισθητήρα 3',                cause:'Probe 3 fault',                              fix:'Check probe 3 wiring. Alarm LED on, auto-reset.'},
+    {code:'IA',  desc_en:'External alarm',                     desc_el:'Εξωτερικός συναγερμός',              cause:'Digital input external alarm',               fix:'Check external alarm source. Buzzer and relay activate.'},
+    {code:'dor', desc_en:'Door open alarm',                    desc_el:'Συναγερμός ανοιχτής πόρτας',         cause:'Door switch activated',                     fix:'Check door and door switch. Auto-resets.'},
+    {code:'Lo',  desc_en:'Low temperature alarm',              desc_el:'Συναγερμός χαμηλής θερμοκρασίας',   cause:'Temperature below AL threshold',             fix:'Check refrigeration system. Auto-resets.'},
+    {code:'Hi',  desc_en:'High temperature alarm',             desc_el:'Συναγερμός υψηλής θερμοκρασίας',    cause:'Temperature exceeded AH threshold',          fix:'Check door seals, refrigerant. Auto-resets.'},
+    {code:'Ed',  desc_en:'Defrost ended by timeout',           desc_el:'Απόψυξη τερματίστηκε λόγω χρόνου',  cause:'Max defrost duration dP reached',            fix:'Check evaporator probe and heater operation.'},
+    {code:'cht', desc_en:'Dirty condenser pre-alarm',          desc_el:'Προ-συναγερμός βρώμικου συμπυκνωτή',cause:'Condenser temperature elevated',             fix:'Clean condenser. Auto-resets.'},
+    {code:'CHt', desc_en:'Dirty condenser alarm',              desc_el:'Συναγερμός βρώμικου συμπυκνωτή',    cause:'Condenser temperature critical',             fix:'Clean condenser immediately. Manual reset required.'},
+    {code:'EE',  desc_en:'Parameter / EEPROM error',           desc_el:'Σφάλμα παραμέτρων EEPROM',          cause:'Parameter data corrupt',                     fix:'Restore default parameters. Manual reset.'},
+  ]
+},
+
+// ── 7. ATEX / BETA RC31 II ────────────────────────────────────────────────
+{
+  id:'rc31', brand:'Atex / Beta', model:'RC31 II Series', color:'#7c5cfc',
+  desc:'Compact electronic On/Off controller. Panel mount 34.5×76.5mm. 1 main relay K1 (SPDT 8A) + optional alarm relay K2 (5A). HACCP alarm logging. ModBUS-RTU TTL.',
+  app:'Static refrigerating units, heating applications',
+  sensor:'NTC 10KΩ (default), NTC 5KΩ, PTC 990Ω, PTC300',
+  access:[
+    {
+      level:'Level 1 — set point only',
+      password:'none',
+      steps:[
+        {t:'Press and release', key:'ENTER (↵)'},
+        {t:'"SEt" appears on display'},
+        {t:'Press ENTER to view value'},
+        {t:'Use', key:'▲ / ▼', note:'to change value'},
+        {t:'Press', key:'ENTER', note:'to confirm — auto-exits after 15 seconds'}
+      ],
+      note:''
+    },
+    {
+      level:'Level 2 — all operating parameters',
+      password:'PSS = 0 (no password by default)',
+      steps:[
+        {t:'Press and hold', key:'ENTER (↵)', note:'for 6 seconds'},
+        {t:'Upper decimal point flashes — programming mode active'},
+        {t:'If PSS=0: first parameter "SHy" appears directly'},
+        {t:'If PSS≠0: "PAS" appears — press ENTER, use ▲ to enter password, confirm'},
+        {t:'Use', key:'▲ / ▼', note:'to scroll parameter codes'},
+        {t:'Press', key:'ENTER', note:'to view/change value'},
+        {t:'Auto-saves and exits after 15 seconds inactivity'}
+      ],
+      note:'After changing parameters, restart the RC31 (unplug and replug). Set PSS to non-zero to protect installer parameters.'
+    },
+    {
+      level:'Keyboard lock / unlock',
+      password:'—',
+      steps:[
+        {t:'Hold', key:'ENTER + DOWN (▼)', note:'simultaneously for 6 seconds'},
+        {t:'"Pof" = locked — can view but not change values'},
+        {t:'"Pon" = unlocked'}
+      ],
+      note:''
+    }
+  ],
+  params:[
+    {code:'SEt', name_en:'Set point (desired temperature)',    name_el:'Σημείο ρύθμισης (επιθυμητή θερμοκρασία)', range:'SLo÷SHi°C',  def:'—',     unit:'°C', cat:'Temperature', level:'L1'},
+    {code:'St2', name_en:'Secondary set point (energy saving)', name_el:'Δευτερεύον σημείο ρύθμισης',          range:'SLo÷SHi°C',  def:'—',     unit:'°C', cat:'Temperature', level:'L2'},
+    {code:'SHy', name_en:'Set point hysteresis (differential)', name_el:'Υστέρηση σημείου ρύθμισης',           range:'0.1÷25.5°C', def:'first in L2', unit:'°C', cat:'Temperature', level:'L2'},
+    {code:'SLo', name_en:'Minimum set point limit',            name_el:'Ελάχιστο όριο σημείου ρύθμισης',       range:'—÷SHi°C',    def:'—',     unit:'°C', cat:'Temperature', level:'L2'},
+    {code:'SHi', name_en:'Maximum set point limit',            name_el:'Μέγιστο όριο σημείου ρύθμισης',        range:'SLo÷—',      def:'—',     unit:'°C', cat:'Temperature', level:'L2'},
+    {code:'Act', name_en:'Relay action: direct or inverse',    name_el:'Λειτουργία ρελέ: άμεση ή αντίστροφη', range:'0=direct (cooling); 1=inverse (heating)', def:'0', unit:'', cat:'General', level:'L2'},
+    {code:'rA1', name_en:'Anti-cycle / compressor restart delay', name_el:'Καθυστέρηση αντι-κύκλου συμπιεστή', range:'0÷240 min',  def:'—',     unit:'min',cat:'Compressor',  level:'L2'},
+    {code:'ro1', name_en:'Delay to switch on K1',              name_el:'Καθυστέρηση ενεργοποίησης K1',          range:'0÷255 min',  def:'—',     unit:'min',cat:'Compressor',  level:'L2'},
+    {code:'PEc', name_en:'Probe 1 error output mode',          name_el:'Λειτουργία εξόδου κατά βλάβη αισθ.',  range:'0=K1 off;1=K1 on;2=PE1/PE0 cycle', def:'0', unit:'', cat:'Compressor', level:'L2'},
+    {code:'PE1', name_en:'K1 relay ON time during probe error', name_el:'Χρόνος ON K1 κατά βλάβη αισθητήρα',  range:'0÷255 min',  def:'—',     unit:'min',cat:'Compressor',  level:'L2'},
+    {code:'PE0', name_en:'K1 relay OFF time during probe error',name_el:'Χρόνος OFF K1 κατά βλάβη αισθητήρα', range:'0÷255 min',  def:'—',     unit:'min',cat:'Compressor',  level:'L2'},
+    {code:'dPt', name_en:'Defrost period (interval between defrosts)', name_el:'Περίοδος απόψυξης',           range:'1÷240 (h or min per dtS)', def:'6', unit:'h', cat:'Defrost', level:'L2'},
+    {code:'ddt', name_en:'Defrost duration (0=disabled)',      name_el:'Διάρκεια απόψυξης (0=απενεργ.)',       range:'0÷240 (min or s per dtS)', def:'30', unit:'min', cat:'Defrost', level:'L2'},
+    {code:'dtS', name_en:'Defrost time scale',                 name_el:'Κλίμακα χρόνου απόψυξης',              range:'0=h/min; 1=min/sec',       def:'0', unit:'',  cat:'Defrost',     level:'L2'},
+    {code:'dSd', name_en:'Defrost start delay',                name_el:'Καθυστέρηση έναρξης απόψυξης',         range:'0÷120 min',  def:'0',     unit:'min',cat:'Defrost',     level:'L2'},
+    {code:'dAd', name_en:'Dripping time after defrost',        name_el:'Χρόνος αποστράγγισης μετά απόψυξη',  range:'0÷120 min',  def:'0',     unit:'min',cat:'Defrost',     level:'L2'},
+    {code:'ddd', name_en:'Display during defrost',             name_el:'Ένδειξη κατά την απόψυξη',             range:'0=start temp;1=dEF;2=SEt;3=current', def:'0', unit:'', cat:'Defrost', level:'L2'},
+    {code:'AtP', name_en:'Alarm type: absolute or relative',   name_el:'Τύπος συναγερμού',                    range:'0=absolute; 1=relative to SEt', def:'0', unit:'', cat:'Alarms', level:'L2'},
+    {code:'ALo', name_en:'Low temperature alarm threshold',    name_el:'Κατώφλι χαμηλής θερμοκρασίας',        range:'absolute or relative (see AtP)', def:'—', unit:'°C', cat:'Alarms', level:'L2'},
+    {code:'AHi', name_en:'High temperature alarm threshold',   name_el:'Κατώφλι υψηλής θερμοκρασίας',         range:'absolute or relative (see AtP)', def:'—', unit:'°C', cat:'Alarms', level:'L2'},
+    {code:'Adi', name_en:'Alarm delay at power-on',            name_el:'Καθυστέρηση συναγερμού κατά εκκίνηση',range:'0÷255 min',  def:'—',     unit:'min',cat:'Alarms',      level:'L2'},
+    {code:'ALd', name_en:'Alarm delay during operation',       name_el:'Καθυστέρηση συναγερμού κατά λειτουργία', range:'0÷255 min', def:'—',   unit:'min',cat:'Alarms',      level:'L2'},
+    {code:'AdF', name_en:'Alarm delay after defrost',          name_el:'Καθυστέρηση συναγερμού μετά απόψυξη', range:'0÷255 min',  def:'—',     unit:'min',cat:'Alarms',      level:'L2'},
+    {code:'Ad0', name_en:'Alarm delay after door contact deactivation', name_el:'Καθυστέρηση μετά κλείσιμο πόρτας', range:'0÷255 min', def:'—', unit:'min', cat:'Alarms',   level:'L2'},
+    {code:'Ad1', name_en:'Alarm delay from digital input activation', name_el:'Καθυστέρηση από ψηφιακή είσοδο', range:'0÷255 min', def:'—',   unit:'min',cat:'Alarms',      level:'L2'},
+    {code:'Eio', name_en:'External contact digital input function', name_el:'Λειτουργία εξωτερικής επαφής',   range:'0=off;±2=door;±3=St2;±4=defrost;±5=standby;±6=ext alarm', def:'0', unit:'', cat:'Digital Input', level:'L2'},
+    {code:'Eid', name_en:'External contact input delay',       name_el:'Καθυστέρηση εξωτερικής επαφής',       range:'0÷60 min',   def:'0',     unit:'min',cat:'Digital Input',level:'L2'},
+    {code:'Prt', name_en:'Probe type',                         name_el:'Τύπος αισθητήρα',                     range:'0=NTC10K;1=NTC5K;2=PTC990;3=PTC300', def:'0', unit:'', cat:'General', level:'L2'},
+    {code:'rES', name_en:'Display temperature resolution',     name_el:'Ανάλυση οθόνης θερμοκρασίας',         range:'0=tenths; 1=integer', def:'0', unit:'', cat:'Display',     level:'L2'},
+    {code:'Unt', name_en:'Temperature unit',                   name_el:'Μονάδα θερμοκρασίας',                 range:'0=Celsius; 1=Fahrenheit', def:'0', unit:'', cat:'Display',  level:'L2'},
+    {code:'oF1', name_en:'Probe 1 calibration offset',         name_el:'Βαθμονόμηση αισθητήρα 1',             range:'-10÷10°C',   def:'0',     unit:'°C', cat:'Temperature', level:'L2'},
+    {code:'tdi', name_en:'Temperature displayed',              name_el:'Εμφανιζόμενη θερμοκρασία',            range:'0=probe1;2=SEt;3=SEt adjustable', def:'0', unit:'', cat:'Display', level:'L2'},
+    {code:'PSS', name_en:'Password for Level 2 (0=disabled)',  name_el:'Κωδικός Επιπέδου 2 (0=ανενεργός)',    range:'0÷999',      def:'0',     unit:'',   cat:'Security',    level:'L2'},
+    {code:'LFc', name_en:'Long press function key action',     name_el:'Λειτουργία παρατεταμένης πίεσης',     range:'0=defrost; 1=standby toggle', def:'0', unit:'', cat:'General', level:'L2'},
+    {code:'nAd', name_en:'ModBus slave address (0=disabled)',  name_el:'Διεύθυνση ModBus (0=απενεργ.)',        range:'0÷247',      def:'0',     unit:'',   cat:'General',     level:'L2'},
+    {code:'utd', name_en:'Temperature filter / averaging',     name_el:'Φίλτρο / μέσος όρος θερμοκρασίας',   range:'0÷10',       def:'5',     unit:'',   cat:'General',     level:'L2'},
+    {code:'LVS', name_en:'Low voltage sensing sensitivity',    name_el:'Ευαισθησία ανίχνευσης χαμηλής τάσης', range:'0÷10',       def:'1',     unit:'',   cat:'General',     level:'L2'},
+  ],
+  alarms:[
+    {code:'Hit', desc_en:'High temperature alarm',             desc_el:'Συναγερμός υψηλής θερμοκρασίας',    cause:'Temperature above AHi (or SEt+AHi if AtP=1)',  fix:'K1 unchanged. Buzzer/relay activate. HACCP logging starts.'},
+    {code:'Lot', desc_en:'Low temperature alarm',              desc_el:'Συναγερμός χαμηλής θερμοκρασίας',   cause:'Temperature below ALo (or SEt-ALo if AtP=1)',  fix:'K1 unchanged. Buzzer/relay activate. HACCP logging starts.'},
+    {code:'ALE', desc_en:'External alarm',                     desc_el:'Εξωτερικός συναγερμός',              cause:'External contact activated (Eio=±6)',           fix:'K1 relay switches OFF. Check external source.'},
+    {code:'PF1', desc_en:'Probe failure',                      desc_el:'Βλάβη αισθητήρα',                   cause:'Probe open/disconnected or short circuited',    fix:'Check NTC/PTC sensor wiring. K1 follows PEc setting.'},
+    {code:'EEP', desc_en:'EEPROM memory error',                desc_el:'Σφάλμα μνήμης EEPROM',              cause:'Parameter list may be corrupted',               fix:'Check ALL parameter values immediately. Save and restart RC31.'},
+    {code:'LoV', desc_en:'Low voltage on power supply',        desc_el:'Χαμηλή τάση τροφοδοσίας',           cause:'Power supply voltage drop detected',            fix:'Check supply voltage. All outputs switch OFF.'},
+    {code:'dOP', desc_en:'Door open alarm',                    desc_el:'Συναγερμός ανοιχτής πόρτας',         cause:'External contact active with Eio=±2',           fix:'K1 relay switches OFF. Check door switch wiring.'},
+    {code:'OFF', desc_en:'Stand-by mode',                      desc_el:'Κατάσταση αδράνειας',                cause:'Unit going to stand-by (not an error)',         fix:'All relay outputs OFF. Press Function key or check Eio=±5.'},
+  ]
+}
+
+]; // end DB
+
+// ── state ─────────────────────────────────
+var curScr    = 'browse';
+var brandFil  = 'All';
+var asstReady = false;
+
+// ── navigation ────────────────────────────
+function goScr(name) {
+  document.querySelectorAll('.scr').forEach(function(s){ s.classList.remove('on'); });
+  document.querySelectorAll('.nb').forEach(function(b){ b.classList.remove('on'); });
+  var s = document.getElementById('scr-' + name);
+  var b = document.getElementById('nb-'  + name);
+  if (s) s.classList.add('on');
+  if (b) b.classList.add('on');
+  curScr = name;
+  window.scrollTo(0, 0);
+  if (name === 'asst' && !asstReady) { asstReady = true; initAsst(); }
+}
+
+// ── nav buttons ───────────────────────────
+document.getElementById('nb-browse').onclick = function(){ goScr('browse'); };
+document.getElementById('nb-quick' ).onclick = function(){ goScr('quick');  };
+document.getElementById('nb-search').onclick = function(){ goScr('search'); document.getElementById('gsearch').focus(); };
+document.getElementById('nb-asst'  ).onclick = function(){ goScr('asst');   };
+document.getElementById('back-btn' ).onclick = function(){ goScr('browse'); };
+
+// ── global search ─────────────────────────
+document.getElementById('gsearch').addEventListener('input', function(){
+  var q = this.value.trim();
+  if (q.length < 2) { if (curScr === 'search') goScr('browse'); return; }
+  goScr('search');
+  renderSearch(q);
+});
+
+
+// ── controller list ───────────────────────
+function renderList() {
+  var list = DB.filter(function(c){ return brandFil === 'All' || c.brand === brandFil; });
+  document.getElementById('ctrl-list').innerHTML = list.map(function(c){
+    return '<div class="cc" data-id="' + c.id + '">' +
+      '<div class="cc-in">' +
+        '<div class="cc-stripe" style="background:' + c.color + '"></div>' +
+        '<div class="cc-body">' +
+          '<div class="cc-model">' + c.model + '</div>' +
+          '<div class="cc-brand">' + c.brand + '</div>' +
+          '<div class="cc-pills">' +
+            '<span class="pi pi-b">' + c.sensor.split(' ')[0].substring(0,12) + '</span>' +
+            '<span class="pi pi-w">' + c.params.length + ' params</span>' +
+            '<span class="pi pi-g">' + c.alarms.length + ' alarms</span>' +
+          '</div>' +
+        '</div>' +
+        '<i class="ti ti-chevron-right" style="color:var(--fg3);font-size:14px;flex-shrink:0"></i>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  document.getElementById('ctrl-list').addEventListener('click', function(e){
+    var card = e.target.closest('.cc');
+    if (card) openDetail(card.dataset.id);
+  });
+}
+
+// ── detail ────────────────────────────────
+function openDetail(id) {
+  var c = null;
+  for (var i = 0; i < DB.length; i++) { if (DB[i].id === id) { c = DB[i]; break; } }
+  if (!c) return;
+  document.getElementById('detail-body').innerHTML = buildDetail(c);
+  goScr('detail');
+  // assign section IDs
+  var secs = document.querySelectorAll('#detail-body .sec');
+  var names = ['access','params','alarms'];
+  secs.forEach(function(s, i){ if (names[i]) s.id = 'ds-' + names[i]; });
+}
+
+function buildDetail(c) {
+  return buildDH(c) + buildAccess(c) + buildParams(c) + buildAlarms(c);
+}
+
+function buildDH(c) {
+  return '<div class="dh" style="--dcolor:' + c.color + '">' +
+    '<div class="dh-brand">' + c.brand + '</div>' +
+    '<div class="dh-model">' + c.model + '</div>' +
+    '<div class="dh-desc">' + c.desc + '</div>' +
+    '<div class="cc-pills" style="margin-top:8px">' +
+      '<span class="pi pi-b">' + c.sensor + '</span>' +
+      '<span class="pi pi-g">' + c.app.split(',')[0].split('\u2014')[0].trim() + '</span>' +
+    '</div>' +
+  '</div>';
+}
+
+function buildAccess(c) {
+  var inner = c.access.map(function(a){
+    var pwdHtml = (a.password && a.password !== 'none' && a.password !== '\u2014')
+      ? '<span class="pwd-chip">' + a.password + '</span>'
+      : '<span class="pwd-none">&#10003; No password</span>';
+    var stepsHtml = a.steps.map(function(s, i){
+      return '<div class="step">' +
+        '<div class="step-n">' + (i+1) + '</div>' +
+        '<div class="step-t">' + s.t +
+          (s.key ? ' <span class="kbd">' + s.key + '</span>' : '') +
+          (s.note ? ' ' + s.note : '') +
+        '</div>' +
+      '</div>';
+    }).join('');
+    var noteHtml = a.note ? '<div class="ac-note">' + a.note + '</div>' : '';
+    return '<div class="ac-lvl">' +
+      '<div class="ac-name">' + a.level + '</div>' +
+      '<div class="pwd-row"><span class="pwd-lbl">Password</span>' + pwdHtml + '</div>' +
+      '<div class="steps">' + stepsHtml + '</div>' +
+      noteHtml +
+    '</div>';
+  }).join('');
+  return '<div class="sec">' +
+    '<div class="sec-hd open" onclick="togSec(this)">' +
+      '<div class="sec-ico ico-key"><i class="ti ti-key"></i></div>' +
+      '<div class="sec-title">Access &amp; Passwords</div>' +
+      '<div class="sec-badge">' + c.access.length + '</div>' +
+      '<i class="ti ti-chevron-up sec-chev open"></i>' +
+    '</div>' +
+    '<div class="sec-body open"><div class="ac-wrap">' + inner + '</div></div>' +
+  '</div>';
+}
+
+function buildParams(c) {
+  var cats = ['All'];
+  c.params.forEach(function(p){ if (cats.indexOf(p.cat) === -1) cats.push(p.cat); });
+  var catBtns = cats.map(function(cat){
+    return '<button class="cat-btn' + (cat==='All'?' on':'') + '" data-cat="' + cat + '">' + cat + '</button>';
+  }).join('');
+  var rows = c.params.map(function(p){
+    return '<div class="prow" data-cat="' + p.cat + '">' +
+      '<div class="pcode">' + p.code + '</div>' +
+      '<div class="pi-info">' +
+        '<div class="pn">' + p.name_en + '</div>' +
+        '<div class="pn-el">' + p.name_el + '</div>' +
+        '<div class="pr">' + p.range + '</div>' +
+        '<div class="pd">Default: ' + p.def + (p.unit ? ' ' + p.unit : '') + '</div>' +
+        '<span class="plv ' + lvCls(p.level) + '">' + p.level + '</span>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  return '<div class="sec">' +
+    '<div class="sec-hd" onclick="togSec(this)">' +
+      '<div class="sec-ico ico-gear"><i class="ti ti-adjustments-horizontal"></i></div>' +
+      '<div class="sec-title">Parameters</div>' +
+      '<div class="sec-badge">' + c.params.length + '</div>' +
+      '<i class="ti ti-chevron-up sec-chev"></i>' +
+    '</div>' +
+    '<div class="sec-body">' +
+      '<div class="ps-wrap"><input placeholder="Filter by code or name…" oninput="filterP(this)"></div>' +
+      '<div class="cat-row">' + catBtns + '</div>' +
+      '<div id="plist">' + rows + '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function buildAlarms(c) {
+  var rows = c.alarms.map(function(a){
+    return '<div class="arow">' +
+      '<div class="acode">' + a.code + '</div>' +
+      '<div class="ai">' +
+        '<div class="an">' + a.desc_en + '</div>' +
+        '<div class="anel">' + a.desc_el + '</div>' +
+        '<div class="ac">' + a.cause + '</div>' +
+        '<div class="af">' + a.fix + '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  return '<div class="sec">' +
+    '<div class="sec-hd" onclick="togSec(this)">' +
+      '<div class="sec-ico ico-bell"><i class="ti ti-alert-triangle"></i></div>' +
+      '<div class="sec-title">Alarm Codes</div>' +
+      '<div class="sec-badge">' + c.alarms.length + '</div>' +
+      '<i class="ti ti-chevron-up sec-chev"></i>' +
+    '</div>' +
+    '<div class="sec-body">' + rows + '</div>' +
+  '</div>';
+}
+
+function togSec(hd) {
+  var body = hd.nextElementSibling;
+  var chev = hd.querySelector('.sec-chev');
+  var isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  hd.classList.toggle('open', !isOpen);
+  if (chev) chev.classList.toggle('open', !isOpen);
+}
+
+function lvCls(l) {
+  if (!l) return '';
+  var s = l.toLowerCase();
+  if (s.indexOf('pr1')>-1||s.indexOf('l1')>-1||s.indexOf('user')>-1||s.indexOf('usfns')>-1||s.indexOf('config')>-1) return 'lv1';
+  if (s.indexOf('pr2')>-1||s.indexOf('l2')>-1||s.indexOf('ins')>-1||s.indexOf('full')>-1) return 'lv2';
+  return 'lvf';
+}
+
+// param category filter (delegated)
+document.addEventListener('click', function(e){
+  var btn = e.target.closest('.cat-btn');
+  if (!btn) return;
+  var cat = btn.dataset.cat;
+  var row = btn.closest('.cat-row');
+  row.querySelectorAll('.cat-btn').forEach(function(b){ b.classList.remove('on'); });
+  btn.classList.add('on');
+  var plist = document.getElementById('plist');
+  if (!plist) return;
+  plist.querySelectorAll('.prow').forEach(function(r){
+    r.style.display = (cat === 'All' || r.dataset.cat === cat) ? '' : 'none';
+  });
+});
+
+function filterP(inp) {
+  var q = inp.value.toLowerCase();
+  var plist = document.getElementById('plist');
+  if (!plist) return;
+  plist.querySelectorAll('.prow').forEach(function(r){
+    r.style.display = (!q || r.textContent.toLowerCase().indexOf(q) > -1) ? '' : 'none';
+  });
+}
+
+// ── quick ref ─────────────────────────────
+function renderQuick() {
+  document.getElementById('quick-body').innerHTML = DB.map(function(c){
+    var lvls = c.access.map(function(a){
+      var pwdHtml = (a.password && a.password !== 'none' && a.password !== '\u2014')
+        ? '<span class="pwd-chip">' + a.password + '</span>'
+        : '<span class="pwd-none">&#10003; No password</span>';
+      var seq = a.steps[0] ? (a.steps[0].key || a.steps[0].t).substring(0,38) : '';
+      return '<div class="ql">' +
+        '<div class="ql-name">' + a.level + '</div>' +
+        '<div class="ql-row">' + pwdHtml + '<span class="ql-seq">' + seq + '</span></div>' +
+      '</div>';
+    }).join('');
+    return '<div class="qc">' +
+      '<div class="qc-hd">' +
+        '<div class="qc-stripe" style="background:' + c.color + '"></div>' +
+        '<div>' +
+          '<div class="qc-model">' + c.model + '</div>' +
+          '<div class="qc-brand">' + c.brand + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="qc-body">' + lvls +
+        '<button class="ql-link" data-id="' + c.id + '">Full details <i class="ti ti-arrow-right"></i></button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  document.getElementById('quick-body').addEventListener('click', function(e){
+    var btn = e.target.closest('.ql-link');
+    if (btn) openDetail(btn.dataset.id);
+  });
+}
+
+// ── search ────────────────────────────────
+function renderSearch(q) {
+  var sq = q.toLowerCase();
+  var res = [];
+  DB.forEach(function(c){
+    c.params.forEach(function(p){
+      if (p.code.toLowerCase().indexOf(sq)>-1 || p.name_en.toLowerCase().indexOf(sq)>-1 || p.name_el.toLowerCase().indexOf(sq)>-1)
+        res.push({type:'param', c:c, item:p});
+    });
+    c.alarms.forEach(function(a){
+      if (a.code.toLowerCase().indexOf(sq)>-1 || a.desc_en.toLowerCase().indexOf(sq)>-1 || a.desc_el.toLowerCase().indexOf(sq)>-1 || a.fix.toLowerCase().indexOf(sq)>-1)
+        res.push({type:'alarm', c:c, item:a});
+    });
+    if (c.model.toLowerCase().indexOf(sq)>-1 || c.brand.toLowerCase().indexOf(sq)>-1)
+      res.push({type:'ctrl', c:c, item:c});
+  });
+  if (!res.length) {
+    document.getElementById('search-body').innerHTML = '<div class="empty"><i class="ti ti-mood-empty" style="font-size:32px;display:block;margin-bottom:10px"></i>Nothing found for &ldquo;' + q + '&rdquo;<br>Try a code like IdF, alarm like E0, or a model name.</div>';
+    return;
+  }
+  document.getElementById('search-body').innerHTML = res.slice(0,50).map(function(r){
+    if (r.type === 'param') return '<div class="sr" data-id="' + r.c.id + '">' +
+      '<div class="sr-type">Parameter &mdash; ' + r.c.model + '</div>' +
+      '<div class="sr-row"><span class="pcode" style="flex-shrink:0">' + r.item.code + '</span><span class="sr-name">' + r.item.name_en + '</span></div>' +
+      '<div class="sr-meta">Default: ' + r.item.def + (r.item.unit?' '+r.item.unit:'') + ' &nbsp;·&nbsp; ' + r.item.range.substring(0,40) + '</div>' +
+    '</div>';
+    if (r.type === 'alarm') return '<div class="sr" data-id="' + r.c.id + '">' +
+      '<div class="sr-type">Alarm &mdash; ' + r.c.model + '</div>' +
+      '<div class="sr-row"><span class="acode" style="flex-shrink:0">' + r.item.code + '</span><span class="sr-name">' + r.item.desc_en + '</span></div>' +
+      '<div class="sr-fix">' + r.item.fix.substring(0,70) + '</div>' +
+    '</div>';
+    return '<div class="sr" data-id="' + r.c.id + '">' +
+      '<div class="sr-type">Controller</div>' +
+      '<div class="sr-name" style="font-size:14px;font-weight:600;margin-top:2px">' + r.c.model + '</div>' +
+      '<div class="sr-meta">' + r.c.brand + ' &nbsp;·&nbsp; ' + r.c.sensor + '</div>' +
+    '</div>';
+  }).join('');
+  document.getElementById('search-body').addEventListener('click', function(e){
+    var card = e.target.closest('.sr');
+    if (card) openDetail(card.dataset.id);
+  });
+}
+
+// ═══════════════════════════════════════════════
+// NLM ASSISTANT ENGINE
+// ═══════════════════════════════════════════════
+
+var INTENTS = {
+  access:     ['password','pwd','menu','enter','access','programming','program','unlock','lock',
+                'buttons','press','hold','sequence','pr1','pr2','hidden','installer','user level',
+                'κωδικός','μενού','πρόσβαση','εισαγωγή','προγραμματισμός','κλείδωμα','πληκτρολόγιο'],
+  defrost:    ['defrost','απόψυξη','αποπάγωμα','deice','idf','mdf','dte','ddt','dpt',
+                'interval','duration','end temp','hot gas','heater','χρόνος απόψυξης'],
+  alarm:      ['alarm','error','fault','warning','σφάλμα','βλάβη','συναγερμός',
+                'probe fail','probe error','temperature alarm','βλάβη αισθητήρα'],
+  fans:       ['fan','ανεμιστήρας','ανεμιστήρες','fnc','fnd','fst','fan mode','fan delay'],
+  compressor: ['compressor','συμπιεστής','anti cycle','restart delay','min time','προστασία συμπιεστή'],
+  setpoint:   ['set point','setpoint','ρύθμιση','hysteresis','differential','διαφορικό'],
+};
+
+var BRANDS = [
+  {id:'xr60cx',  keys:['xr60','xr 60','dixell xr60']},
+  {id:'xlr130',  keys:['xlr130','xlr170','xlr 130','xlr 170','coolmate','cool mate','xlr']},
+  {id:'ewrc',    keys:['eliwell','ewrc','ewrc300','ewrc500','ewrc5000']},
+  {id:'evj506',  keys:['evj506','evj 506','evj506n2','evco evj','seasoning']},
+  {id:'ev3b21',  keys:['ev3b21','ev3x21','ev3b31','ev3b','ev3x','evco ev3']},
+  {id:'ac4020',  keys:['ac4020','ac 4020','soeasy','so easy']},
+  {id:'rc31',    keys:['rc31','rc 31','atex','beta rc','beta electronics']},
+];
+
+var STOP = {'the':1,'a':1,'an':1,'is':1,'it':1,'i':1,'to':1,'how':1,'what':1,'can':1,'do':1,'for':1,
+  'in':1,'of':1,'my':1,'me':1,'on':1,'at':1,'with':1,'tell':1,'show':1,'find':1,'give':1,'need':1,
+  'και':1,'να':1,'το':1,'τον':1,'την':1,'τα':1,'στο':1,'στη':1,'για':1,'από':1,'πώς':1,'τι':1,
+  'μου':1,'είναι':1,'θα':1,'που':1,'αυτό':1,'ποιος':1,'ποια':1};
+
+function nlmTokens(txt) {
+  return txt.toLowerCase().split(/[\s,?.!;:]+/).filter(function(t){ return t.length>1 && !STOP[t]; });
+}
+
+function nlmIntent(tokens) {
+  var best = null, bestScore = 0;
+  for (var intent in INTENTS) {
+    var score = 0;
+    tokens.forEach(function(t){
+      INTENTS[intent].forEach(function(k){
+        if (k===t || k.indexOf(t)>-1 || t.indexOf(k)>-1) score += (k===t?2:1);
+      });
+    });
+    if (score > bestScore) { bestScore = score; best = intent; }
+  }
+  return bestScore > 0 ? best : null;
+}
+
+function nlmBrand(raw) {
+  var rl = raw.toLowerCase();
+  for (var i=0; i<BRANDS.length; i++) {
+    for (var j=0; j<BRANDS[i].keys.length; j++) {
+      if (rl.indexOf(BRANDS[i].keys[j]) > -1) {
+        var found = null;
+        DB.forEach(function(c){ if (c.id===BRANDS[i].id) found=c; });
+        return found;
+      }
+    }
+  }
+  return null;
+}
+
+function nlmAlarms(raw) {
+  var hits = [];
+  var cands = raw.match(/\b[A-Za-z]{1,3}[0-9]{0,2}\b/g) || [];
+  cands.forEach(function(code){
+    DB.forEach(function(c){
+      c.alarms.forEach(function(a){
+        if (a.code.toLowerCase()===code.toLowerCase()) {
+          if (!hits.find(function(h){ return h.alarm.code===a.code && h.ctrl.id===c.id; }))
+            hits.push({ctrl:c, alarm:a});
+        }
+      });
+    });
+  });
+  return hits;
+}
+
+function nlmParams(raw) {
+  var hits = [];
+  var cands = raw.match(/\b[A-Za-z]{1,4}[0-9]{0,2}\b/g) || [];
+  cands.forEach(function(code){
+    if (STOP[code.toLowerCase()]) return;
+    DB.forEach(function(c){
+      c.params.forEach(function(p){
+        if (p.code.toLowerCase()===code.toLowerCase()) {
+          if (!hits.find(function(h){ return h.param.code===p.code && h.ctrl.id===c.id; }))
+            hits.push({ctrl:c, param:p});
+        }
+      });
+    });
+  });
+  return hits;
+}
+
+function nlmAnswer(raw) {
+  var tokens = nlmTokens(raw);
+  var intent = nlmIntent(tokens);
+  var brand  = nlmBrand(raw);
+  var alarms = nlmAlarms(raw);
+  var params = nlmParams(raw);
+
+  // direct alarm code
+  if (alarms.length && intent !== 'setpoint' && intent !== 'fans') {
+    var h = alarms[0];
+    return {
+      text: 'Alarm <strong>' + h.alarm.code + '</strong> on <strong>' + h.ctrl.model + '</strong><br>' +
+            h.alarm.desc_en + '<br><em style="color:var(--fg3)">' + h.alarm.desc_el + '</em><br><br>' +
+            '<span style="color:var(--fg3)">Cause:</span> ' + h.alarm.cause + '<br>' +
+            '<span style="color:var(--go)">Fix:</span> ' + h.alarm.fix,
+      cards: alarms.slice(0,3).map(function(x){ return {ctrl:x.ctrl, sec:'alarms', type:'a', items:[x.alarm]}; })
+    };
+  }
+
+  // direct param code
+  if (params.length && intent !== 'alarm' && intent !== 'access') {
+    var grouped = {};
+    params.slice(0,6).forEach(function(h){
+      if (!grouped[h.ctrl.id]) grouped[h.ctrl.id] = {ctrl:h.ctrl, items:[]};
+      if (!grouped[h.ctrl.id].items.find(function(p){ return p.code===h.param.code; }))
+        grouped[h.ctrl.id].items.push(h.param);
+    });
+    var p0 = params[0];
+    return {
+      text: 'Parameter <strong>' + p0.param.code + '</strong> on <strong>' + p0.ctrl.model + '</strong><br>' +
+            p0.param.name_en + '<br><em style="color:var(--fg3)">' + p0.param.name_el + '</em><br>' +
+            'Range: ' + p0.param.range + '<br>' +
+            '<span style="color:var(--go)">Default: ' + p0.param.def + (p0.param.unit?' '+p0.param.unit:'') + '</span>',
+      cards: Object.values(grouped).map(function(g){ return {ctrl:g.ctrl, sec:'params', type:'p', items:g.items}; })
+    };
+  }
+
+  // access / password
+  if (intent === 'access') {
+    var targets = brand ? [brand] : DB.slice(0,3);
+    var txt = brand
+      ? 'To enter the <strong>' + brand.model + '</strong> programming menu:<br><br>' +
+        brand.access.map(function(a){
+          return '<strong>' + a.level + '</strong><br>' +
+            (a.password && a.password!=='none' && a.password!=='\u2014'
+              ? 'Password: <strong style="color:var(--warn)">' + a.password + '</strong><br>'
+              : '<span style="color:var(--go)">No password required</span><br>') +
+            (a.steps[0] ? '<span style="color:var(--fg3)">' + a.steps[0].t + (a.steps[0].key?' <strong>'+a.steps[0].key+'</strong>':'') + '</span>' : '');
+        }).join('<br><br>')
+      : 'Select a controller to see its exact button sequence and password.';
+    return {
+      text: txt,
+      cards: targets.map(function(c){
+        return { ctrl:c, sec:'access', type:'w',
+          items: c.access.map(function(a){
+            return {code:a.level.substring(0,22), name:(a.password&&a.password!=='none'&&a.password!=='\u2014'?'Password: '+a.password:'No password'), fix:''};
+          })
+        };
+      })
+    };
+  }
+
+  // defrost
+  if (intent === 'defrost') {
+    var targets = brand ? [brand] : DB.slice(0,3);
+    return {
+      text: brand ? 'Defrost parameters for <strong>' + brand.model + '</strong>:' : 'Key defrost parameters across controllers:',
+      cards: targets.map(function(c){
+        return {ctrl:c, sec:'params', type:'p', items:c.params.filter(function(p){ return p.cat==='Defrost'; }).slice(0,5)};
+      }).filter(function(c){ return c.items.length; })
+    };
+  }
+
+  // fans
+  if (intent === 'fans') {
+    var targets = brand ? [brand] : DB.slice(0,3);
+    return {
+      text: 'Fan parameters for ' + (brand ? '<strong>'+brand.model+'</strong>' : 'controllers') + ':',
+      cards: targets.map(function(c){
+        return {ctrl:c, sec:'params', type:'p', items:c.params.filter(function(p){ return p.cat==='Fans'; }).slice(0,4)};
+      }).filter(function(c){ return c.items.length; })
+    };
+  }
+
+  // compressor
+  if (intent === 'compressor') {
+    var targets = brand ? [brand] : DB.slice(0,3);
+    return {
+      text: 'Compressor protection parameters:',
+      cards: targets.map(function(c){
+        return {ctrl:c, sec:'params', type:'p', items:c.params.filter(function(p){ return p.cat==='Compressor'; }).slice(0,4)};
+      }).filter(function(c){ return c.items.length; })
+    };
+  }
+
+  // generic alarm intent
+  if (intent === 'alarm') {
+    var targets = brand ? [brand] : DB.slice(0,2);
+    return {
+      text: brand ? 'Alarm codes for <strong>' + brand.model + '</strong>:' : 'Search for a specific alarm code like <strong>E0</strong>, <strong>P1</strong>, <strong>HA</strong> for instant results.',
+      cards: targets.map(function(c){ return {ctrl:c, sec:'alarms', type:'a', items:c.alarms.slice(0,5)}; })
+    };
+  }
+
+  // brand only
+  if (brand) {
+    return {
+      text: 'Found <strong>' + brand.model + '</strong>. What do you need — passwords, parameters, or alarm codes?',
+      cards: [{ctrl:brand, sec:'access', type:'w',
+        items: brand.access.map(function(a){
+          return {code:a.level.substring(0,22), name:(a.password&&a.password!=='none'?'Password: '+a.password:'No password'), fix:''};
+        })
+      }]
+    };
+  }
+
+  // fallback
+  return {
+    text: "I didn't catch that. Try:<br><br>" +
+      "<span style='color:var(--fg3)'>—</span> <em>How to enter Dixell menu?</em><br>" +
+      "<span style='color:var(--fg3)'>—</span> <em>What is alarm E0?</em><br>" +
+      "<span style='color:var(--fg3)'>—</span> <em>Defrost interval parameter</em><br>" +
+      "<span style='color:var(--fg3)'>—</span> <em>Eliwell installer password</em><br>" +
+      "<span style='color:var(--fg3)'>—</span> <em>\u03a0\u03ce\u03c2 \u03bc\u03c0\u03b1\u03af\u03bd\u03c9 \u03c3\u03c4\u03bf \u03bc\u03b5\u03bd\u03bf\u03cd Dixell;</em>",
+    cards: []
+  };
+}
+
+function buildRC(card) {
+  if (!card.items || !card.items.length) return '';
+  var rows = card.items.slice(0,5).map(function(item){
+    if (card.type==='a') return '<div class="rc-row"><span class="rc-code a">' + item.code + '</span><span class="rc-val">' + item.desc_en + '<div class="rc-def">' + (item.fix||'').substring(0,60) + '</div></span></div>';
+    if (card.type==='w') return '<div class="rc-row"><span class="rc-code w">' + item.code.substring(0,14) + '</span><span class="rc-val">' + item.name + '</span></div>';
+    return '<div class="rc-row"><span class="rc-code p">' + item.code + '</span><span class="rc-val">' + (item.name_en||item.name||'') + '<div class="rc-def">Default: ' + (item.def||'') + ' ' + (item.unit||'') + '</div></span></div>';
+  }).join('');
+  var sLabel = card.sec==='access'?'Access & Passwords':card.sec==='alarms'?'Alarm Codes':'Parameters';
+  return '<div class="rc">' +
+    '<div class="rc-hd"><div class="rc-stripe" style="background:' + card.ctrl.color + '"></div>' +
+      '<div><div class="rc-model">' + card.ctrl.model + '</div><div class="rc-sec">' + sLabel + '</div></div>' +
+    '</div>' +
+    '<div class="rc-rows">' + rows + '</div>' +
+    '<button class="goto-btn" data-cid="' + card.ctrl.id + '" data-sec="' + card.sec + '">' +
+      'Open full ' + sLabel + ' <i class="ti ti-arrow-right"></i>' +
+    '</button>' +
+  '</div>';
+}
+
+// ── chat ──────────────────────────────────
+function initAsst() {
+  var msgs = document.getElementById('chat-msgs');
+  var suggestions = [
+    'How to enter Dixell XR60 menu?',
+    'Eliwell installer password',
+    'What is alarm E0?',
+    'Defrost interval IdF',
+    'Πώς μπαίνω στο μενού;',
+    'Fan mode FnC',
+    'Alarm P1',
+    'AC4020 password',
+  ];
+  msgs.innerHTML = '<div class="msg"><div class="av ai">AI</div><div class="bubble ai">Ask me anything about the controllers — passwords, parameters, alarm codes. Works in English and Greek.</div></div>' +
+    '<div class="sq-wrap" id="sq-wrap">' +
+    suggestions.map(function(q){ return '<div class="sq" data-q="' + q.replace(/"/g,'&quot;') + '">' + q + '</div>'; }).join('') +
+    '</div>';
+  msgs.addEventListener('click', function(e){
+    var sq = e.target.closest('.sq');
+    if (sq) { var wrap = document.getElementById('sq-wrap'); if(wrap) wrap.remove(); chat(sq.dataset.q); }
+    var gb = e.target.closest('.goto-btn');
+    if (gb) { asstGoto(gb.dataset.cid, gb.dataset.sec); }
+  });
+}
+
+function chat(raw) {
+  if (!raw || !raw.trim()) return;
+  addMsg('usr', raw);
+  var tid = 'tp' + Date.now();
+  document.getElementById('chat-msgs').insertAdjacentHTML('beforeend',
+    '<div class="msg" id="' + tid + '"><div class="av ai">AI</div><div class="bubble ai"><div class="typing"><span></span><span></span><span></span></div></div></div>');
+  scrollChat();
+  setTimeout(function(){
+    var el = document.getElementById(tid);
+    if (el) el.remove();
+    var ans = nlmAnswer(raw);
+    var html = ans.text + ans.cards.map(buildRC).join('');
+    addMsg('ai', html);
+  }, 380);
+}
+
+function addMsg(role, html) {
+  var isAI = role === 'ai';
+  document.getElementById('chat-msgs').insertAdjacentHTML('beforeend',
+    '<div class="msg' + (isAI?'':' usr') + '">' +
+      '<div class="av ' + (isAI?'ai':'you') + '">' + (isAI?'AI':'YOU') + '</div>' +
+      '<div class="bubble ' + (isAI?'ai':'usr') + '">' + html + '</div>' +
+    '</div>');
+  scrollChat();
+}
+
+function scrollChat() {
+  var el = document.getElementById('chat-msgs');
+  if (el) el.scrollTop = el.scrollHeight;
+}
+
+function asstGoto(cid, sec) {
+  openDetail(cid);
+  setTimeout(function(){
+    var target = document.getElementById('ds-' + sec);
+    if (!target) {
+      // assign IDs if missing
+      var secs = document.querySelectorAll('#detail-body .sec');
+      ['access','params','alarms'].forEach(function(n,i){ if(secs[i]) secs[i].id = 'ds-'+n; });
+      target = document.getElementById('ds-' + sec);
+    }
+    if (!target) return;
+    var body = target.querySelector('.sec-body');
+    var hd   = target.querySelector('.sec-hd');
+    var chev = target.querySelector('.sec-chev');
+    if (body && !body.classList.contains('open')) {
+      body.classList.add('open');
+      if (hd)   hd.classList.add('open');
+      if (chev) chev.classList.add('open');
+    }
+    setTimeout(function(){ target.scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
+  }, 160);
+}
+
+// ── chat input wiring ─────────────────────
+document.getElementById('chat-send').addEventListener('click', function(){
+  var inp = document.getElementById('chat-in');
+  chat(inp.value.trim());
+  inp.value = ''; inp.style.height = 'auto';
+});
+document.getElementById('chat-in').addEventListener('keydown', function(e){
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    var inp = document.getElementById('chat-in');
+    chat(inp.value.trim());
+    inp.value = ''; inp.style.height = 'auto';
+  }
+});
+document.getElementById('chat-in').addEventListener('input', function(){
+  this.style.height = 'auto';
+  this.style.height = this.scrollHeight + 'px';
+});
+
+// ── boot ──────────────────────────────────
+document.getElementById('badge').textContent = DB.length + ' controllers';
+renderList();
+renderQuick();
+</script>
+
+<script>
+// ── SERVICE WORKER registration ───────────────────────────────────────────
+var SW_VERSION = 'coldtech-v1';
+
+if ('serviceWorker' in navigator) {
+  // Inline SW as blob so no external file needed
+  var swCode = `
+    var CACHE = '${SW_VERSION}';
+    var URLS  = [location.href];
+
+    self.addEventListener('install', function(e) {
+      e.waitUntil(
+        caches.open(CACHE).then(function(c) { return c.addAll(URLS); })
+      );
+      self.skipWaiting();
+    });
+
+    self.addEventListener('activate', function(e) {
+      e.waitUntil(
+        caches.keys().then(function(keys) {
+          return Promise.all(keys.filter(function(k){ return k !== CACHE; }).map(function(k){ return caches.delete(k); }));
+        })
+      );
+    });
+
+    self.addEventListener('fetch', function(e) {
+      e.respondWith(
+        caches.match(e.request).then(function(r) { return r || fetch(e.request); })
+      );
+    });
+  `.replace('${SW_VERSION}', SW_VERSION);
+
+  var swBlob = new Blob([swCode], {type: 'application/javascript'});
+  var swURL  = URL.createObjectURL(swBlob);
+
+  navigator.serviceWorker.register(swURL, {scope: './'})
+    .then(function(reg) { console.log('[ColdTech] SW registered', reg.scope); })
+    .catch(function(err){ console.warn('[ColdTech] SW failed:', err); });
+}
+
+// ── INSTALL PROMPT (Android) ──────────────────────────────────────────────
+var deferredPrompt = null;
+
+window.addEventListener('beforeinstallprompt', function(e) {
+  e.preventDefault();
+  deferredPrompt = e;
+  // show install banner after 2 seconds
+  setTimeout(showInstallBanner, 2000);
+});
+
+function showInstallBanner() {
+  if (!deferredPrompt) return;
+  if (document.getElementById('install-banner')) return;
+
+  var banner = document.createElement('div');
+  banner.id  = 'install-banner';
+  banner.style.cssText = [
+    'position:fixed','bottom:80px','left:12px','right:12px','z-index:9999',
+    'background:#252c3d','border:1px solid #3eb8e040','border-radius:10px',
+    'padding:12px 14px','display:flex','align-items:center','gap:12px',
+    'box-shadow:0 4px 24px #00000060','font-family:Sora,sans-serif'
+  ].join(';');
+
+  banner.innerHTML =
+    '<svg width="32" height="32" viewBox="0 0 26 26" fill="none" style="flex-shrink:0">' +
+      '<circle cx="13" cy="13" r="12" stroke="#3eb8e0" stroke-width="1.2"/>' +
+      '<line x1="13" y1="3" x2="13" y2="23" stroke="#3eb8e0" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<line x1="3" y1="13" x2="23" y2="13" stroke="#3eb8e0" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<circle cx="13" cy="13" r="2.5" fill="#3eb8e0"/>' +
+    '</svg>' +
+    '<div style="flex:1;min-width:0">' +
+      '<div style="font-size:13px;font-weight:600;color:#dde6f0">Install ColdTech Pro</div>' +
+      '<div style="font-size:11px;color:#4e6278;margin-top:2px">Add to home screen for offline access</div>' +
+    '</div>' +
+    '<button id="install-yes" style="background:#3eb8e0;color:#1a1f2e;border:none;border-radius:6px;padding:7px 13px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:Sora,sans-serif">Install</button>' +
+    '<button id="install-no" style="background:none;border:none;color:#4e6278;font-size:20px;cursor:pointer;padding:0 4px;line-height:1">&#215;</button>';
+
+  document.body.appendChild(banner);
+
+  document.getElementById('install-yes').addEventListener('click', function() {
+    banner.remove();
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(c) {
+      console.log('[ColdTech] Install choice:', c.outcome);
+      deferredPrompt = null;
+    });
+  });
+  document.getElementById('install-no').addEventListener('click', function() {
+    banner.remove();
+  });
+}
+
+// ── iOS INSTALL HINT ──────────────────────────────────────────────────────
+function isIOS() {
+  return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+}
+function isInStandaloneMode() {
+  return ('standalone' in window.navigator) && window.navigator.standalone;
+}
+
+if (isIOS() && !isInStandaloneMode()) {
+  setTimeout(function() {
+    if (document.getElementById('ios-hint')) return;
+    var hint = document.createElement('div');
+    hint.id  = 'ios-hint';
+    hint.style.cssText = [
+      'position:fixed','bottom:80px','left:12px','right:12px','z-index:9999',
+      'background:#252c3d','border:1px solid #3eb8e040','border-radius:10px',
+      'padding:12px 14px','font-family:Sora,sans-serif',
+      'box-shadow:0 4px 24px #00000060'
+    ].join(';');
+    hint.innerHTML =
+      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">' +
+        '<div style="font-size:13px;font-weight:600;color:#dde6f0">Install ColdTech Pro</div>' +
+        '<button onclick="this.closest('#ios-hint').remove()" style="background:none;border:none;color:#4e6278;font-size:20px;cursor:pointer;padding:0">&#215;</button>' +
+      '</div>' +
+      '<div style="font-size:12px;color:#8fa4bc;line-height:1.7">' +
+        'Tap the <strong style="color:#3eb8e0">Share button</strong> ' +
+        '<span style="font-size:15px">&#8679;</span> at the bottom of Safari, ' +
+        'then tap <strong style="color:#3eb8e0">Add to Home Screen</strong>.' +
+      '</div>';
+    document.body.appendChild(hint);
+  }, 3000);
+}
+</script>
+
+</body>
+</html>
